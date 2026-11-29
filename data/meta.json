@@ -3,14 +3,15 @@
   "author": "まっちゃん",
   "bookTitle": "仕入れ秘伝の書",
   "quizTitle": "せどらいふドリル",
-  "version": "0.4.7",
-  "updated": "2026-11-26",
+  "version": "0.4.8",
+  "updated": "2026-11-29",
   "bookFiles": [
     "book/kiso.json",
     "book/bag.json",
     "book/pumps.json",
     "book/outer.json",
     "book/wallet.json",
+    "book/suit.json",
     "book/furoku.json"
   ],
   "questionFiles": [
@@ -22,7 +23,8 @@
     "questions/mil.json",
     "questions/leather.json",
     "questions/fur.json",
-    "questions/wallet.json"
+    "questions/wallet.json",
+    "questions/suit.json"
   ],
   "genres": [
     {
@@ -78,9 +80,22 @@
       "label": "財布",
       "icon": "wallet",
       "part": "wallet"
+    },
+    {
+      "id": "suit",
+      "label": "スーツ",
+      "icon": "suit",
+      "part": "suit"
     }
   ],
   "changelog": [
+    {
+      "date": "2026-11-29",
+      "version": "0.4.8",
+      "items": [
+        "スーツ編を新しく追加（売り場でまず紺ブレ／色と柄で絞る／3ピースとレディースのセットアップ／タグ・裏地・サイズで近い条件を調べる／ジャケットとパンツの点検）。ドリルにスーツ10問を追加。用語集にスーツの言葉を追加"
+      ]
+    },
     {
       "date": "2026-11-26",
       "version": "0.4.7",
