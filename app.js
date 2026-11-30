@@ -99,7 +99,8 @@
     mil: '<path d="M18 12h20l8 8-2 22H12l-2-22z"/><path d="M12 42h32v4H12z"/><path d="M28 12v30"/><path d="M38 22l4 2"/>',
     leather: '<path d="M18 10h20l8 8-2 28H12l-2-28z"/><path d="M18 10l10 14 10-14"/><path d="M28 24l6 22"/><path d="M14 30h8"/>',
     fur: '<path d="M18 14h20l8 8-2 24H12l-2-24z"/><path d="M28 18v28"/><path d="M14 16c2-5 6-5 8-2 1-4 5-4 6-1 1-3 5-3 6 1 2-3 6-3 8 2"/><path d="M12 30c2 1 2 3 0 4M44 30c-2 1-2 3 0 4"/>',
-    wallet: '<rect x="8" y="16" width="40" height="28" rx="5"/><path d="M8 24h40"/><path d="M34 30h14v8H34a4 4 0 0 1 0-8z"/><circle cx="35" cy="34" r="1.2"/>'
+    wallet: '<rect x="8" y="16" width="40" height="28" rx="5"/><path d="M8 24h40"/><path d="M34 30h14v8H34a4 4 0 0 1 0-8z"/><circle cx="35" cy="34" r="1.2"/>',
+    suit: '<path d="M20 8h16l8 8-2 32H14l-2-32z"/><path d="M22 8l6 16 6-16"/><path d="M28 24v24"/><path d="M22 8l-4 12 6 4M34 8l4 12-6 4"/><circle cx="31" cy="32" r="1.4"/><circle cx="31" cy="40" r="1.4"/>'
   };
   function icon(id, cls) {
     return '<svg class="gicon ' + (cls || "") + '" viewBox="0 0 56 56" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' +
@@ -853,7 +854,11 @@
   // ドリルの答え・ワークに書いた内容・名前やメールは送らない。gate と open は1端末1日1回だけ送る。
   function gateHash() { return DB.gate && DB.gate.passwordHash || ""; }
   function unlocked() { return !gateHash() || store("hiden-gate") === gateHash(); }
-  function normalizePassword(s) { return String(s).normalize("NFKC").trim().toLowerCase(); }
+  // 全角・半角、大文字・小文字、ひらがな・カタカナ、前後の空白は区別しない（set_password.py と同じ規則）
+  function normalizePassword(s) {
+    return String(s).normalize("NFKC").trim().toLowerCase()
+      .replace(/[ぁ-ゖ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) + 0x60); });
+  }
   function sha256(text) {
     return crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)).then(function (buf) {
       return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
@@ -890,7 +895,7 @@
       '<input id="gate-pw" type="text" inputmode="text" autocapitalize="off" spellcheck="false" required>' +
       '<p id="gate-msg" class="gate-msg" role="alert"></p>' +
       '<button class="btn primary big" type="submit">開く</button></form>' +
-      '<div class="gate-ask"><p><b>パスワードは毎月変わります。</b><br>今月のパスワードは公式LINEで聞いてね。</p>' +
+      '<div class="gate-ask"><p><b>パスワードは、毎月1日と、新しい内容が増えたときに変わります。</b><br>今のパスワードは公式LINEで聞いてね。</p>' +
       (G.askUrl ? '<a class="btn line-btn" href="' + esc(G.askUrl) + '" target="_blank" rel="noopener">公式LINEでパスワードを聞く</a>' : "") +
       (L ? '<img class="line-qr" src="' + esc(L.qr) + '" width="540" height="540" alt="公式LINEのQRコード">' +
         '<p class="small muted">パソコンで見ているときは、スマホのカメラでQRコードを読み取ってください。</p>' : "") +
@@ -908,7 +913,7 @@
           count("login");
           render();
         } else {
-          document.getElementById("gate-msg").textContent = "パスワードがちがうみたい。今月のパスワードか、もう一度確かめてね。";
+          document.getElementById("gate-msg").textContent = "パスワードがちがうみたい。今のパスワードか、もう一度確かめてね。";
         }
       });
     });
