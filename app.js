@@ -197,6 +197,91 @@
     var pct = total ? Math.round((done / total) * 100) : 0;
     return '<div class="meter" role="img" aria-label="' + done + " / " + total + '"><span style="width:' + pct + '%"></span></div>';
   }
+  // 図鑑は一度でも正解した記録。診断には直近の正誤を使う。
+  function collection() {
+    const found = store("hiden-found") || {}, latest = solvedMap();
+    DB.questions.forEach(q => { if (latest[q.id] === true) found[q.id] = true; });
+    return found;
+  }
+  function rank(n) {
+    const level = 1 + Math.floor(n / 3);
+    const steps = [
+      [0, "お宝探しの初心者", "run", "一緒に最初のお宝を探そう！"],
+      [3, "リサーチ見習い", "research", "虫眼鏡を手に入れたよ。細かいところも見てみよう！"],
+      [12, "お宝ハンター", "shopping", "バッグを持って、次の売り場へ行こう！"],
+      [30, "目利き職人", "fire", "今度は僕が、見送る理由も説明してみるよ！"],
+      [60, "仕入れの達人", "good", "違う売り場でも、見る順番を思い出せそう！"],
+      [DB.questions.length, "秘伝の継承者", "joy", "全てのお宝を発見！ お店でも図鑑を開いてみよう。"]
+    ];
+    const current = steps.filter(s => n >= s[0]).pop();
+    const next = steps.find(s => n < s[0]);
+    return {level, current, next};
+  }
+  function todayKey() {
+    return new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+  }
+  function dailyRun() {
+    const day = todayKey(), old = store("hiden-daily");
+    if (old && old.day === day && old.ids.every(id => DB.qById[id])) return old;
+    const ids = [], latest = solvedMap(), previous = old ? old.ids : [];
+    function pick(test, review) {
+      const pool = DB.questions.filter(q => !ids.includes(q.id) && test(q));
+      const fresh = pool.filter(q => !previous.includes(q.id));
+      const choices = fresh.length ? fresh : pool;
+      const unseen = choices.filter(q => latest[q.id] === undefined);
+      const q = shuffle(unseen.length && !review ? unseen : choices)[0];
+      if (q) ids.push(q.id);
+    }
+    pick(q => q.difficulty === 1 && latest[q.id] !== false);
+    if (!ids.length) pick(q => q.difficulty === 1);
+    pick(q => latest[q.id] === false, true);
+    if (ids.length < 2) pick(q => q.stage === 2);
+    pick(q => q.image || q.stage === 3);
+    const run = {day, ids, answers: {}, i: 0, done: false};
+    store("hiden-daily", run);
+    return run;
+  }
+  function saveDaily() {
+    if (session.day === todayKey()) store("hiden-daily", session);
+  }
+  function huntPanel(result) {
+    const found = collection(), n = DB.questions.filter(q => found[q.id]).length;
+    const {level, current, next} = rank(n), run = dailyRun();
+    const action = run.done ? "今日の結果を見る" : run.i || Object.keys(run.answers).length ? "続きから挑戦" : "今日のお宝に挑戦";
+    return `<section class="hunt">
+      <div class="hunt-rank"><strong>Lv.${level}　${current[1]}</strong><b>${10*n} EXP</b></div>
+      ${progressBar(n, DB.questions.length)}
+      <div class="hunt-buddy">${pose("kawauso", current[2])}<div><b>カワウソのかわのすけ</b><br>${current[3]}</div></div>
+      ${result ? "" : `<a class="btn primary big" href="#/quiz/play?daily=1">${action}<small>${run.done ? "本日クリア！ 明日また新しい3問" : "全3問 ・ 約3分"}</small></a>`}
+      <div class="hunt-links"><a href="#/treasure">お宝図鑑　${n}/${DB.questions.length}</a><a href="#/skills">目利き力診断 →</a></div>
+      <small>${next ? "あと" + (next[0]-n) + "枚で「" + next[1] + "」" : "図鑑完成！"}　初正解で1枚・10 EXP</small>
+    </section>`;
+  }
+  function viewHunt(skills) {
+    const latest = solvedMap(), found = collection();
+    const groups = DB.meta.genres.map(g => {
+      const qs = DB.questions.filter(q => q.genre === g.id);
+      return {g, qs, won: qs.filter(q => found[q.id]), tried: qs.filter(q => typeof latest[q.id] === "boolean"),
+        wrong: qs.filter(q => latest[q.id] === false)};
+    }).filter(row => row.qs.length);
+    const focus = groups.slice().sort((a,b) => b.wrong.length - a.wrong.length)[0];
+    let html = skills ? "<h1>目利き力診断</h1><p>解いた問題ごとに、最後の答えで正答率を計算します。</p>" :
+      "<h1>お宝図鑑</h1><p>初めて正解すると、まっちゃんのコツが1枚ずつ集まります。あとで間違えてもカードは残ります。</p>";
+    if (skills && focus.wrong.length) html += '<a class="btn primary" href="#/quiz/play?ids=' + focus.wrong.map(q => q.id).join(",") + '">次のおすすめ　' + esc(focus.g.label) + 'を復習（' + focus.wrong.length + '問）</a>';
+    return html + groups.map(({g,qs,won,tried,wrong}) => {
+      const count = skills ? tried.length-wrong.length : won.length;
+      const total = skills ? tried.length : qs.length;
+      const status = skills ? total ? Math.round(count*100/total)+"%（"+count+"/"+total+"問）" : "未挑戦" : count+"/"+total+"枚";
+      return `<details class="card hunt-group"><summary>${esc(g.label)}　${status}</summary>
+        ${progressBar(count,total)}
+        ${skills ? "<p>"+g.label+"の全"+qs.length+"問中、未挑戦は"+(qs.length-total)+"問です。</p>" :
+          won.map(q => `<article><b>◆ ${esc(DB.sections[q.sectionIds[0]].title)}</b>
+            ${q.image ? figure(q.image) : ""}<p>${inline(q.short || q.explanation)}</p>
+            <a href="#/book/${esc(q.sectionIds[0])}">秘伝の書で読む</a>　<a href="#/quiz/play?ids=${q.id}">解き直す</a></article>`).join("")}
+        <a class="btn accent" href="#/quiz/play?genre=${g.id}">${esc(g.label)}に挑戦</a></details>`;
+    }).join("") + '<a class="btn ghost" href="#/">ホームへ戻る</a>';
+  }
+
   function viewHome() {
     var m = DB.meta, read = readMap(), solved = solvedMap();
     var nRead = DB.order.filter(function (id) { return read[id]; }).length;
@@ -207,6 +292,7 @@
         '<p class="series">' + esc(m.brand) + "の無料教材</p>" +
         "<h1>" + esc(m.bookTitle) + "</h1>" +
         '<p class="hero-lead">まっちゃんとかわのすけと楽しむ、<br>放課後のお宝探し。</p>' +
+        huntPanel() +
         '<p class="hero-sub">お店で「どこを見て、何を調べて、どう決めるか」。<br>二人と一緒に、仕入れのコツをひとつずつ覚えていこう。</p>' +
         '<div class="hero-poses">' + pose("matchan", "good") + pose("kawauso", "joy") + "</div>" +
         '<div class="profiles">' + profile("matchan") + profile("kawauso") + "</div>" +
@@ -469,6 +555,10 @@
   }
 
   function startSession(params) {
+    if (params.daily) {
+      session = Object.assign(dailyRun(), {label: "今日のお宝", params: params});
+      return;
+    }
     var ids, label, key;
     if (params.section) {
       ids = questionsFor(params.section).map(function (q) { return q.id; });
@@ -528,6 +618,7 @@
       html += '<div class="verdict ' + (a.correct ? "ok" : "ng") + '" tabindex="-1">' +
         '<p class="v-title">' + (a.correct ? '<span class="v-icon" aria-hidden="true">◎</span>正解！ この調子！' : '<span class="v-icon" aria-hidden="true">△</span>ここが覚えどころ！ 答え合わせをしてみよう') + "</p>" +
         (a.correct ? "" : '<p class="v-answer">正解：' + correctText + "</p>") +
+        (a.reward ? '<p class="hunt-reward">' + esc(a.reward) + '</p>' : "") +
         (a.correct && q.gotIt ? '<p class="v-msg">' + inline(q.gotIt) + "</p>" : "") +
         (!a.correct && q.nextHint ? '<p class="v-msg"><b>次はここを見てみよう：</b>' + inline(q.nextHint) + "</p>" : "") +
         "</div>" +
@@ -560,6 +651,16 @@
     var correct = q.type === "choice" ? payload.picked === q.answer : gradeFill(q, payload.input);
     payload.correct = correct;
     session.answers[q.id] = payload;
+    const found = collection();
+    if (correct && !found[q.id]) {
+      const n = DB.questions.filter(item => found[item.id]).length;
+      found[q.id] = true;
+      payload.reward = "図鑑に1枚追加！ ＋10 EXP";
+      if (rank(n+1).level > rank(n).level) payload.reward += "　Lv." + rank(n+1).level + " にアップ！";
+      if (rank(n+1).current[0] !== rank(n).current[0]) payload.reward += "　新称号「" + rank(n+1).current[1] + "」";
+    }
+    store("hiden-found", found);
+    saveDaily();
     var solved = solvedMap(); solved[q.id] = correct; store("hiden-solved", solved);
     render();
     var v = app.querySelector(".verdict");
@@ -589,6 +690,7 @@
     if (next) next.addEventListener("click", function () {
       session.i += 1;
       if (session.i >= session.ids.length) finish();
+      saveDaily();
       render(); window.scrollTo(0, 0);
     });
   }
@@ -615,7 +717,7 @@
     var html = "<h1>結果</h1>" +
       '<div class="card result-score">' + (sc === total ? pose("kawauso", "joy", "result-pose") : pose("kawauso", "fire", "result-pose")) +
       '<span class="muted">' + esc(session.label) + "</span><b>" + sc + " / " + total + "</b>" +
-      "正解 " + Math.round((sc / total) * 100) + "%" + progressBar(sc, total) + "</div>" + talk(msg) +
+      "正解 " + Math.round((sc / total) * 100) + "%" + progressBar(sc, total) + "</div>" + huntPanel(true) + talk(msg) +
       '<ul class="result-list">' + session.ids.map(function (id, i) {
         var q = DB.qById[id], a = session.answers[id];
         var s = DB.sections[q.sectionIds[0]];
@@ -635,7 +737,7 @@
     var all = document.getElementById("retry-all");
     var wr = document.getElementById("retry-wrong");
     if (all) all.addEventListener("click", function () {
-      var p = session.params; startSession(p); render(); window.scrollTo(0, 0);
+      var p = session.day ? {ids: session.ids.join(","), label: "今日のお宝（復習）"} : session.params; startSession(p); render(); window.scrollTo(0, 0);
     });
     if (wr) wr.addEventListener("click", function () {
       var ids = session.ids.filter(function (id) { return !(session.answers[id] && session.answers[id].correct); });
@@ -957,6 +1059,7 @@
         p[1] ? viewWork(p[1]) : viewWorkHome();
       nav = "work";
     }
+    else if (p[0] === "treasure" || p[0] === "skills") html = viewHunt(p[0] === "skills");
     else if (p[0] === "sources") html = viewSources();
     else if (p[0] === "updates") html = viewUpdates();
     else if (!p.length) html = viewHome();
