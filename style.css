@@ -512,3 +512,23 @@ body.locked .topnav, body.locked .footer a { display: none; }
 .hunt-group summary { cursor:pointer; font-weight:bold; color:var(--accent-dark); }
 .hunt-group article { margin:12px 0; padding:14px; border-radius:12px; background:#fff7e4; }
 .hunt-group article b { color:#86500a; }
+
+/* ---------- 無料会員サイト：名前と呼び名（v0.6.0） ---------- */
+.site-lead { font: 800 1.02rem/1.6 var(--round); margin: .2em 0 .4em; color: var(--primary-dark); }
+.site-contents { font-size: .9rem; margin: 0 0 .8em; }
+.name-card { display: grid; gap: 6px; margin: 10px 0 14px; padding: 12px 14px; border: 2px dashed var(--line); border-radius: 16px; background: var(--surface); }
+.name-card label { font-weight: 800; }
+.name-card p { margin: 0; }
+.name-card.has-name { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; border-style: solid; }
+.name-card.has-name p { font: 800 1.05rem var(--round); }
+.name-row { display: flex; gap: 8px; }
+.name-row input { flex: 1; min-width: 0; min-height: 48px; font: inherit; font-size: 1.05rem; padding: 8px 12px; border: 2px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); }
+.name-row input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.small-btn { min-height: 40px; padding: 6px 14px; font-size: .9rem; }
+.gate-site { margin: 0; font: 700 .9rem var(--round); color: var(--primary-dark); }
+.gate label small { font-weight: 500; }
+.gate-note { margin: -4px 0 6px; }
+@media (max-width: 420px) {
+  .brand { display: flex; flex-direction: column; line-height: 1.15; }
+  .brand span { margin-left: 0; font-size: .78rem; }
+}

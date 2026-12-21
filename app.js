@@ -125,8 +125,51 @@
     return '<div class="talk">' + lines.map(function (l) {
       var c = DB.chara[l.who] || { name: l.who };
       return '<div class="say ' + esc(l.who) + '">' + avatar(l.who, l.face) +
-        '<div class="bubble"><b class="who">' + esc(c.name) + "</b>" + inline(l.text) + "</div></div>";
+        '<div class="bubble"><b class="who">' + esc(c.name) + "</b>" + inline(callName(l.text)) + "</div></div>";
     }).join("") + "</div>";
+  }
+
+  // ---------- 読む人の呼び名 ----------
+  // 会員ログインや表紙で入れた呼び名を、キャラクターのせりふの {name} に入れる（「たろう」→「たろうさん」）。
+  // 呼び名はこの端末（localStorage の hiden-name）にだけ保存し、数える仕組みにも、どこにも送らない。
+  // 呼び名が無いときは「{name}、」ごと消えるので、せりふは名前なしでも自然に読めるように書く。
+  function cleanName(s) {
+    return String(s || "").normalize("NFKC").replace(/[*=\[\]|<>{}"'`\\]/g, "").replace(/\s+/g, " ").trim().slice(0, 12)
+      .replace(/(さん|様|さま|ちゃん|くん|君)$/, "");
+  }
+  function userName() { return cleanName(store("hiden-name")); }
+  function saveName(s) { store("hiden-name", cleanName(s)); }
+  function callName(text) {
+    var n = userName();
+    return String(text == null ? "" : text).replace(/\{name\}([、！!]?)/g, function (_, p) { return n ? n + "さん" + p : ""; });
+  }
+  // 表紙の呼び名カード（呼び名が無いときは入れる欄、あるときは呼びかけと「変える」）
+  function nameCard() {
+    var n = userName();
+    if (n && !nameEditing) {
+      return '<div class="name-card has-name"><p>' + esc(n) + 'さん、おかえり！</p>' +
+        '<button type="button" class="btn ghost small-btn" id="name-edit">呼び名を変える</button></div>';
+    }
+    return '<form class="name-card" id="name-form" autocomplete="off">' +
+      '<label for="name-input">あなたの呼び名を教えてね（任意）</label>' +
+      '<p class="small muted">まっちゃんとかわのすけが、名前で呼んでくれます。呼び名はこの端末にだけ保存され、どこにも送られません。</p>' +
+      '<div class="name-row"><input id="name-input" type="text" maxlength="12" placeholder="例：たろう" value="' + esc(n) + '">' +
+      '<button class="btn primary" type="submit">決める</button></div></form>';
+  }
+  var nameEditing = false;
+  function bindName() {
+    var f = document.getElementById("name-form"), e = document.getElementById("name-edit");
+    if (f) f.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      saveName(document.getElementById("name-input").value);
+      nameEditing = false;
+      render();
+    });
+    if (e) e.addEventListener("click", function () {
+      nameEditing = true;
+      render();
+      var i = document.getElementById("name-input"); if (i) i.focus();
+    });
   }
 
   // ---------- 練習用画像 ----------
@@ -289,16 +332,19 @@
     var started = nRead > 0 || Object.keys(solved).length > 0;
     var html =
       '<section class="hero">' +
-        '<p class="series">' + esc(m.brand) + "の無料教材</p>" +
-        "<h1>" + esc(m.bookTitle) + "</h1>" +
+        "<h1>" + esc(m.siteTitle || m.bookTitle) + "</h1>" +
+        (m.siteLead ? '<p class="site-lead">' + esc(m.siteLead) + "</p>" : "") +
+        '<p class="site-contents">中身：<b>' + esc(m.bookTitle) + "</b>（読む）・<b>" + esc(m.quizTitle) + "</b>（解く）" +
+          (DB.work ? "・<b>" + esc(DB.work.title) + "</b>（書く）" : "") + "</p>" +
+        nameCard() +
         '<p class="hero-lead">まっちゃんとかわのすけと楽しむ、<br>放課後のお宝探し。</p>' +
         huntPanel() +
         '<p class="hero-sub">お店で「どこを見て、何を調べて、どう決めるか」。<br>二人と一緒に、仕入れのコツをひとつずつ覚えていこう。</p>' +
         '<div class="hero-poses">' + pose("matchan", "good") + pose("kawauso", "joy") + "</div>" +
         '<div class="profiles">' + profile("matchan") + profile("kawauso") + "</div>" +
         talk([
-          { who: "kawauso", face: "think", text: "お店の商品、どれを見ればいいのか分からなくて…。" },
-          { who: "matchan", text: "最初は「見る順番」を覚えるだけで大丈夫。==見つける → 調べる → 判断する==の3ステップで進めよう。" }
+          { who: "kawauso", face: "think", text: "{name}、いらっしゃい！ お店の商品、どれを見ればいいのか分からなくて…って思ってない？" },
+          { who: "matchan", text: "最初は「見る順番」を覚えるだけで大丈夫。==見つける → 調べる → 判断する==の3ステップで、いっしょに進めよう。" }
         ]) +
       "</section>";
 
@@ -309,7 +355,7 @@
       "</ol></section>";
 
     if (started) {
-      html += '<section class="card progress-card"><h2>あなたの進み具合</h2>' +
+      html += '<section class="card progress-card"><h2>' + (userName() ? esc(userName()) + "さんの" : "あなたの") + "進み具合</h2>" +
         '<p>読んだ項目 <b>' + nRead + "</b> / " + DB.order.length + "</p>" + progressBar(nRead, DB.order.length) +
         '<p>ドリルで正解した問題 <b>' + nSolved + "</b> / " + DB.questions.length + "</p>" + progressBar(nSolved, DB.questions.length) +
         "</section>";
@@ -506,7 +552,7 @@
       '<div class="note-page">' + s.blocks.map(renderBlock).join("") + "</div>";
     if (qs.length) {
       html += '<div class="to-quiz"><p class="to-quiz-title">コツ、つかめた？</p>' +
-        talk([{ who: "kawauso", text: "読んだら、ドリルで腕試ししてみよう！" }]) +
+        talk([{ who: "kawauso", text: "{name}、読んだら、ドリルで腕試ししてみよう！" }]) +
         '<a class="btn accent big" href="#/quiz/play?section=' + esc(id) + '">ドリルにチャレンジ！<small>この項目から' + qs.length + "問</small></a></div>";
     }
     if (s.sources && s.sources.length) {
@@ -536,7 +582,7 @@
     var last = store("hiden-last") || {};
     var html = "<h1>" + esc(DB.meta.quizTitle) + "</h1>" +
       '<div class="drill-intro"><p>読むだけで終わらず、ちょっと腕試し！<br>かわのすけと一緒に「自分ならどうする？」を考えてみよう。<br>迷ったら秘伝の書を見返してOK。答え合わせで、仕入れのコツをつかもう。</p></div>' +
-      talk([{ who: "kawauso", text: "ジャンルを選んでね。答えると、まっちゃんが理由を教えてくれるよ。" }]) +
+      talk([{ who: "kawauso", text: "{name}、ジャンルを選んでね。答えると、まっちゃんが理由を教えてくれるよ。" }]) +
       '<label class="option"><input type="checkbox" id="opt-shuffle"' + (store("hiden-shuffle") ? " checked" : "") + "> 問題の順番をシャッフルする</label>" +
       '<div class="genre-grid">';
     DB.meta.genres.forEach(function (g) {
@@ -616,7 +662,7 @@
     if (a) {
       var correctText = q.type === "choice" ? "ABCD"[q.answer] + "．" + inline(q.choices[q.answer]) : esc(q.answer) + esc(q.unit || "");
       html += '<div class="verdict ' + (a.correct ? "ok" : "ng") + '" tabindex="-1">' +
-        '<p class="v-title">' + (a.correct ? '<span class="v-icon" aria-hidden="true">◎</span>正解！ この調子！' : '<span class="v-icon" aria-hidden="true">△</span>ここが覚えどころ！ 答え合わせをしてみよう') + "</p>" +
+        '<p class="v-title">' + (a.correct ? '<span class="v-icon" aria-hidden="true">◎</span>正解！ ' + esc(callName("{name}、")) + "この調子！" : '<span class="v-icon" aria-hidden="true">△</span>おしい！ ' + esc(callName("{name}、")) + "ここが覚えどころ。答え合わせをしてみよう") + "</p>" +
         (a.correct ? "" : '<p class="v-answer">正解：' + correctText + "</p>") +
         (a.reward ? '<p class="hunt-reward">' + esc(a.reward) + '</p>' : "") +
         (a.correct && q.gotIt ? '<p class="v-msg">' + inline(q.gotIt) + "</p>" : "") +
@@ -712,8 +758,8 @@
     var total = session.ids.length, sc = score();
     var wrong = session.ids.filter(function (id) { return !(session.answers[id] && session.answers[id].correct); });
     var msg = sc === total
-      ? [{ who: "kawauso", face: "laugh", text: "全問正解！見るポイントが、自分の言葉で説明できるようになってきた。" }, { who: "matchan", face: "joy", text: "その調子。次は別のジャンルでも、同じ順番で見てみよう。" }]
-      : [{ who: "kawauso", face: "fire", text: "まちがえたところが、覚えどころだね。もう一回チャレンジ！" }, { who: "matchan", text: "下のリストから秘伝の書を見返して、理由を確かめてから解き直してみよう。" }];
+      ? [{ who: "kawauso", face: "laugh", text: "{name}、全問正解！ 見るポイントが、自分の言葉で説明できるようになってきたね。" }, { who: "matchan", face: "joy", text: "その調子。次は別のジャンルでも、同じ順番で見てみよう。" }]
+      : [{ who: "kawauso", face: "fire", text: "まちがえたところが、覚えどころだね。{name}、もう一回チャレンジ！" }, { who: "matchan", text: "下のリストから秘伝の書を見返して、理由を確かめてから解き直してみよう。" }];
     var html = "<h1>結果</h1>" +
       '<div class="card result-score">' + (sc === total ? pose("kawauso", "joy", "result-pose") : pose("kawauso", "fire", "result-pose")) +
       '<span class="muted">' + esc(session.label) + "</span><b>" + sc + " / " + total + "</b>" +
@@ -991,9 +1037,14 @@
   function viewGate() {
     var G = DB.gate, L = DB.meta.line;
     return '<section class="gate card">' +
-      '<h1>' + esc(DB.meta.bookTitle) + "</h1>" +
+      '<p class="gate-site">' + esc(DB.meta.siteTitle || DB.meta.bookTitle) + "</p>" +
+      "<h1>会員ログイン</h1>" +
       "<p>パスワードを入れると、秘伝の書・ドリル・ワークが開きます。</p>" +
-      '<form id="gate-form" autocomplete="off"><label for="gate-pw">パスワード</label>' +
+      '<form id="gate-form" autocomplete="off">' +
+      '<label for="gate-name">あなたの呼び名<small>（任意）</small></label>' +
+      '<input id="gate-name" type="text" maxlength="12" placeholder="例：たろう" value="' + esc(userName()) + '">' +
+      '<p class="small muted gate-note">まっちゃんとかわのすけが、名前で呼んでくれます。呼び名はこの端末にだけ保存され、どこにも送られません。</p>' +
+      '<label for="gate-pw">パスワード</label>' +
       '<input id="gate-pw" type="text" inputmode="text" autocapitalize="off" spellcheck="false" required>' +
       '<p id="gate-msg" class="gate-msg" role="alert"></p>' +
       '<button class="btn primary big" type="submit">開く</button></form>' +
@@ -1011,11 +1062,12 @@
       var pw = normalizePassword(document.getElementById("gate-pw").value);
       sha256(DB.gate.salt + pw).then(function (h) {
         if (h === gateHash()) {
+          saveName(document.getElementById("gate-name").value);
           store("hiden-gate", h);
           count("login");
           render();
         } else {
-          document.getElementById("gate-msg").textContent = "パスワードがちがうみたい。今のパスワードか、もう一度確かめてね。";
+          document.getElementById("gate-msg").textContent = "パスワードがちがうみたい。分からない時は、下のボタンから公式LINEで聞いてね。";
         }
       });
     });
@@ -1038,7 +1090,7 @@
     document.body.classList.toggle("locked", locked);
     if (locked) {
       app.innerHTML = viewGate();
-      document.title = "仕入れ秘伝の書｜せどらいふ";
+      document.title = "会員ログイン｜" + (DB.meta.siteTitle || DB.meta.bookTitle);
       bindGate(); count("gate", true);
       return;
     }
@@ -1069,11 +1121,11 @@
     document.querySelectorAll("[data-nav]").forEach(function (a) {
       a.classList.toggle("active", a.getAttribute("data-nav") === nav);
     });
-    bindPlay(); bindResult(); bindWork();
+    bindPlay(); bindResult(); bindWork(); bindName();
     var sh = document.getElementById("opt-shuffle");
     if (sh) sh.addEventListener("change", function () { store("hiden-shuffle", sh.checked); });
     var title = app.querySelector("h1");
-    document.title = (title && p.length ? title.textContent + "｜" : "") + "仕入れ秘伝の書｜せどらいふ";
+    document.title = (title && p.length ? title.textContent + "｜" : "") + (DB.meta.siteTitle || DB.meta.bookTitle);
   }
 
   window.addEventListener("hashchange", function () { render(); window.scrollTo(0, 0); });
