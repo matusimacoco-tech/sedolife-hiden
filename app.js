@@ -131,7 +131,7 @@
 
   // ---------- 読む人の呼び名 ----------
   // 会員ログインや表紙で入れた呼び名を、キャラクターのせりふの {name} に入れる（「たろう」→「たろうさん」）。
-  // 呼び名はこの端末（localStorage の hiden-name）にだけ保存し、数える仕組みにも、どこにも送らない。
+  // 呼び名はこの端末（localStorage の hiden-name）に保存し、入れた人だけ、来た記録（count）と一緒に送る（2026-12-21 まっちゃんの指示）。
   // 呼び名が無いときは「{name}、」ごと消えるので、せりふは名前なしでも自然に読めるように書く。
   function cleanName(s) {
     return String(s || "").normalize("NFKC").replace(/[*=\[\]|<>{}"'`\\]/g, "").replace(/\s+/g, " ").trim().slice(0, 12)
@@ -152,7 +152,7 @@
     }
     return '<form class="name-card" id="name-form" autocomplete="off">' +
       '<label for="name-input">あなたの呼び名を教えてね（任意）</label>' +
-      '<p class="small muted">まっちゃんとかわのすけが、名前で呼んでくれます。呼び名はこの端末にだけ保存され、どこにも送られません。</p>' +
+      '<p class="small muted">まっちゃんとかわのすけが、名前で呼んでくれます。</p>' +
       '<div class="name-row"><input id="name-input" type="text" maxlength="12" placeholder="例：たろう" value="' + esc(n) + '">' +
       '<button class="btn primary" type="submit">決める</button></div></form>';
   }
@@ -1030,7 +1030,8 @@
       sent[ev] = today(); store("hiden-count", sent);
     }
     try {
-      fetch(url + (url.indexOf("?") < 0 ? "?" : "&") + "e=" + ev + "&d=" + encodeURIComponent(deviceId()),
+      fetch(url + (url.indexOf("?") < 0 ? "?" : "&") + "e=" + ev + "&d=" + encodeURIComponent(deviceId()) +
+        (userName() ? "&n=" + encodeURIComponent(userName()) : ""), // 呼び名は、入れた人だけ一緒に送る（2026-12-21 まっちゃんの指示）
         { mode: "no-cors", keepalive: true }).catch(function () {});
     } catch (e) { /* 数えられなくても教材はそのまま使える */ }
   }
@@ -1043,7 +1044,7 @@
       '<form id="gate-form" autocomplete="off">' +
       '<label for="gate-name">あなたの呼び名<small>（任意）</small></label>' +
       '<input id="gate-name" type="text" maxlength="12" placeholder="例：たろう" value="' + esc(userName()) + '">' +
-      '<p class="small muted gate-note">まっちゃんとかわのすけが、名前で呼んでくれます。呼び名はこの端末にだけ保存され、どこにも送られません。</p>' +
+      '<p class="small muted gate-note">まっちゃんとかわのすけが、名前で呼んでくれます。</p>' +
       '<label for="gate-pw">パスワード</label>' +
       '<input id="gate-pw" type="text" inputmode="text" autocapitalize="off" spellcheck="false" required>' +
       '<p id="gate-msg" class="gate-msg" role="alert"></p>' +
