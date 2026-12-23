@@ -5,8 +5,8 @@
   "siteLead": "副業で月100万円を達成した仕入れのやり方を、全部ここにまとめました。",
   "bookTitle": "仕入れ秘伝の書",
   "quizTitle": "せどらいふドリル",
-  "version": "0.6.3",
-  "updated": "2026-12-23",
+  "version": "0.7.0",
+  "updated": "2026-12-24",
   "bookFiles": [
     "book/kiso.json",
     "book/bag.json",
@@ -33,64 +33,168 @@
       "id": "kiso",
       "label": "共通の基礎",
       "icon": "kiso",
-      "part": "kiso"
+      "part": "kiso",
+      "regular": [
+        "Q-KISO-001",
+        "Q-KISO-002",
+        "Q-KISO-003",
+        "Q-KISO-004",
+        "Q-KISO-005",
+        "Q-KISO-006",
+        "Q-KISO-007",
+        "Q-KISO-008",
+        "Q-KISO-009"
+      ]
     },
     {
       "id": "bag",
       "label": "バッグ",
       "icon": "bag",
-      "part": "bag"
+      "part": "bag",
+      "regular": [
+        "Q-BAG-001",
+        "Q-BAG-002",
+        "Q-BAG-003",
+        "Q-BAG-004",
+        "Q-BAG-005",
+        "Q-BAG-006",
+        "Q-BAG-007",
+        "Q-BAG-008",
+        "Q-BAG-009"
+      ]
     },
     {
       "id": "pumps",
       "label": "パンプス",
       "icon": "pumps",
-      "part": "pumps"
+      "part": "pumps",
+      "regular": [
+        "Q-PUMPS-001",
+        "Q-PUMPS-002",
+        "Q-PUMPS-003",
+        "Q-PUMPS-004",
+        "Q-PUMPS-005",
+        "Q-PUMPS-006",
+        "Q-PUMPS-007"
+      ]
     },
     {
       "id": "down",
       "label": "ダウン",
       "icon": "down",
-      "part": "outer"
+      "part": "outer",
+      "regular": [
+        "Q-DOWN-001",
+        "Q-DOWN-002",
+        "Q-DOWN-003",
+        "Q-DOWN-004",
+        "Q-DOWN-005",
+        "Q-DOWN-006"
+      ]
     },
     {
       "id": "coat",
       "label": "コート",
       "icon": "coat",
-      "part": "outer"
+      "part": "outer",
+      "regular": [
+        "Q-COAT-001",
+        "Q-COAT-002",
+        "Q-COAT-003",
+        "Q-COAT-004",
+        "Q-COAT-005",
+        "Q-COAT-006"
+      ]
     },
     {
       "id": "mil",
       "label": "ミリタリー",
       "icon": "mil",
-      "part": "outer"
+      "part": "outer",
+      "regular": [
+        "Q-MIL-001",
+        "Q-MIL-002",
+        "Q-MIL-003",
+        "Q-MIL-004",
+        "Q-MIL-005",
+        "Q-MIL-006",
+        "Q-MIL-007",
+        "Q-MIL-008",
+        "Q-MIL-009"
+      ]
     },
     {
       "id": "leather",
       "label": "レザー",
       "icon": "leather",
-      "part": "outer"
+      "part": "outer",
+      "regular": [
+        "Q-LEATHER-001",
+        "Q-LEATHER-002",
+        "Q-LEATHER-004",
+        "Q-LEATHER-005",
+        "Q-LEATHER-006",
+        "Q-LEATHER-007",
+        "Q-LEATHER-008",
+        "Q-LEATHER-009",
+        "Q-LEATHER-010",
+        "Q-LEATHER-011"
+      ]
     },
     {
       "id": "fur",
       "label": "ファー",
       "icon": "fur",
-      "part": "outer"
+      "part": "outer",
+      "regular": [
+        "Q-FUR-001",
+        "Q-FUR-002",
+        "Q-FUR-003",
+        "Q-FUR-004",
+        "Q-FUR-005"
+      ]
     },
     {
       "id": "wallet",
       "label": "財布",
       "icon": "wallet",
-      "part": "wallet"
+      "part": "wallet",
+      "regular": [
+        "Q-WALLET-001",
+        "Q-WALLET-002",
+        "Q-WALLET-003",
+        "Q-WALLET-004",
+        "Q-WALLET-005"
+      ]
     },
     {
       "id": "suit",
       "label": "スーツ",
       "icon": "suit",
-      "part": "suit"
+      "part": "suit",
+      "regular": [
+        "Q-SUIT-001",
+        "Q-SUIT-002",
+        "Q-SUIT-003",
+        "Q-SUIT-004",
+        "Q-SUIT-005",
+        "Q-SUIT-006",
+        "Q-SUIT-007",
+        "Q-SUIT-008",
+        "Q-SUIT-009",
+        "Q-SUIT-010"
+      ]
     }
   ],
   "changelog": [
+    {
+      "version": "0.7.0",
+      "date": "2026-12-24",
+      "items": [
+        "ジャンル別の通知表が登場。これまでの正解も進級に反映します。",
+        "1年生から挑戦できる特別授業「バッグの見落としチェック」を追加。2問とも正解すると修了バッジがもらえます。"
+      ]
+    },
     {
       "date": "2026-12-23",
       "version": "0.6.3",
@@ -260,5 +364,16 @@
     "url": "https://lin.ee/8FodbkE",
     "consultUrl": "https://line.me/R/oaMessage/%40990symsg/?%E5%80%8B%E5%88%A5%E7%9B%B8%E8%AB%87",
     "qr": "img/line_qr.png"
-  }
+  },
+  "specialLessons": [
+    {
+      "genre": "bag",
+      "title": "バッグの見落としチェック",
+      "badge": "バッグの細部まで確認",
+      "ids": [
+        "Q-BAG-010",
+        "Q-BAG-011"
+      ]
+    }
+  ]
 }
