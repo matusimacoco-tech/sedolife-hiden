@@ -143,12 +143,46 @@
     var n = userName();
     return String(text == null ? "" : text).replace(/\{name\}([、！!]?)/g, function (_, p) { return n ? n + "さん" + p : ""; });
   }
+  // 「おかえり！」のあとの「今日のひとコマ」（data/greetings.json）。
+  // start の日から1日ずつ順番に並べるので、だれが見ても同じ日は同じ話。「あしたの予告」は、次の日の話の teaser をそのまま出す（ずれない）。
+  // 日付の話（dates）が最優先。それ以外は common を順に出し、4話に1話は季節の話をはさむ。2日続きの話は、間に日付の話が入る日には始めない。
+  function dayStories(key) {
+    var g = DB.greetings, DAY = 86400000, start = Date.parse(g.start + "T00:00:00Z");
+    var last = Math.max(0, Math.round((Date.parse(key + "T00:00:00Z") - start) / DAY)) + 1;
+    var ci = 0, si = { winter: 0, spring: 0, summer: 0, autumn: 0 }, turn = 0, next = null, out = [];
+    function special(n) { return g.dates[new Date(start + n * DAY).toISOString().slice(5, 10)]; }
+    for (var n = 0; n <= last; n++) {
+      var story = special(n);
+      if (!story && next) { story = next; next = null; }
+      if (!story) {
+        var m = new Date(start + n * DAY).getUTCMonth() + 1;
+        var season = m === 12 || m <= 2 ? "winter" : m <= 5 ? "spring" : m <= 8 ? "summer" : "autumn";
+        var unit = g.common[ci % g.common.length];
+        if (turn % 4 === 3 || (unit.length > 1 && special(n + 1))) {
+          unit = g.seasons[season][si[season]++ % g.seasons[season].length];
+        } else ci++;
+        turn++;
+        story = unit[0]; next = unit[1] || null;
+      }
+      out.push(story);
+    }
+    return out.slice(-2);
+  }
+  function dayNote() {
+    if (!DB.greetings) return "";
+    var key = todayKey(), s = dayStories(key), sec = s[0].to && DB.sections[s[0].to];
+    var w = "日月火水木金土".charAt(new Date(key + "T00:00:00Z").getUTCDay());
+    return '<section class="day-note" aria-label="今日のひとコマ"><h2>今日のひとコマ<small>' +
+      Number(key.slice(5, 7)) + "月" + Number(key.slice(8)) + "日（" + w + "）</small></h2>" + talk(s[0].lines) +
+      (sec ? '<a class="day-link" href="#/book/' + esc(sec.id) + '">「' + esc(sec.title) + "」を読む →</a>" : "") +
+      '<p class="day-next"><b>あしたの予告</b>' + esc(s[1].teaser) + "</p></section>";
+  }
   // 表紙の呼び名カード（呼び名が無いときは入れる欄、あるときは呼びかけと「変える」）
   function nameCard() {
     var n = userName();
     if (n && !nameEditing) {
-      return '<div class="name-card has-name"><p>' + esc(n) + 'さん、おかえり！</p>' +
-        '<button type="button" class="btn ghost small-btn" id="name-edit">呼び名を変える</button></div>';
+      return '<div class="name-card has-name"><p>' + esc(n) + 'さん、おかえり！</p>' + dayNote() +
+        '<button type="button" class="name-edit" id="name-edit">呼び名を変える</button></div>';
     }
     return '<form class="name-card" id="name-form" autocomplete="off">' +
       '<label for="name-input">あなたの呼び名を教えてね（任意）</label>' +
@@ -212,9 +246,11 @@
         getJSON("characters.json"),
         getJSON("images.json"),
         meta.workbookFile ? getJSON(meta.workbookFile) : null,
-        getJSON("gate.json").catch(function () { return null; })
+        getJSON("gate.json").catch(function () { return null; }),
+        getJSON("greetings.json").catch(function () { return null; })
       ]);
     }).then(function (res) {
+      DB.greetings = res[7];
       DB.parts = res[0].sort(function (a, b) { return a.part.order - b.part.order; });
       DB.parts.forEach(function (p) {
         p.chapters.forEach(function (ch) {
