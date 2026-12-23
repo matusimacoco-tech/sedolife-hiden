@@ -282,19 +282,37 @@
     DB.questions.forEach(q => { if (latest[q.id] === true) found[q.id] = true; });
     return found;
   }
-  function rank(n) {
-    const level = 1 + Math.floor(n / 3);
-    const steps = [
-      [0, "お宝探しの初心者", "run", "一緒に最初のお宝を探そう！"],
-      [3, "リサーチ見習い", "research", "虫眼鏡を手に入れたよ。細かいところも見てみよう！"],
-      [12, "お宝ハンター", "shopping", "バッグを持って、次の売り場へ行こう！"],
-      [30, "目利き職人", "fire", "今度は僕が、見送る理由も説明してみるよ！"],
-      [60, "仕入れの達人", "good", "違う売り場でも、見る順番を思い出せそう！"],
-      [DB.questions.length, "秘伝の継承者", "joy", "全てのお宝を発見！ お店でも図鑑を開いてみよう。"]
-    ];
-    const current = steps.filter(s => n >= s[0]).pop();
-    const next = steps.find(s => n < s[0]);
-    return {level, current, next};
+  // 一度正解した通常問題だけで進級。追加授業は別枠なので分母が変わらない。
+  function schoolYear(g, found) {
+    const total = g.regular.length, won = g.regular.filter(id => found[id]).length;
+    const year = 1 + Math.floor(5 * won / total);
+    return {year, won, total, left: Math.ceil(year * total / 5) - won};
+  }
+  function finished(lesson, found) {
+    return lesson.ids.every(id => found[id]);
+  }
+  function lessonCards(found) {
+    return '<h2>特別授業</h2><p class="small">1年生から参加できます。日を分けても、各問題に一度ずつ正解すれば修了です。</p>' +
+      DB.meta.specialLessons.map(l => {
+        const todo = l.ids.filter(id => !found[id]), done = !todo.length;
+        const target = done ? l.ids : todo;
+        return `<article class="card lesson-card"><small>${esc(genre(l.genre).label)} ・ ${l.ids.length-todo.length}／${l.ids.length}問 正解</small>
+          <h3>${esc(l.title)}</h3>
+          <p class="school-badge ${done ? "earned" : ""}">${done ? "🏅 修了バッジ獲得" : "修了でもらえるバッジ"}「${esc(l.badge)}」</p>
+          <a class="btn ${done ? "ghost" : "primary"}" href="#/quiz/play?ids=${target.join(",")}&amp;label=${encodeURIComponent(l.title)}">${done ? "もう一度解く" : todo.length === l.ids.length ? "特別授業に挑戦" : "残り"+todo.length+"問に挑戦"}</a></article>`;
+      }).join("");
+  }
+  function viewReport() {
+    const found = collection();
+    return '<h1>通知表</h1><p>ジャンルごとに1年生からスタート。通常授業で初めて正解した問題が増えると進級し、全問で6年生です。復習で間違えても学年は下がりません。</p>' +
+      '<div class="school-grid">' + DB.meta.genres.map(g => {
+        const {year, won, total, left} = schoolYear(g, found);
+        const todo = g.regular.filter(id => !found[id]);
+        return `<a class="school-subject" href="#/quiz/play?ids=${(todo.length ? todo : g.regular).join(",")}&amp;label=${encodeURIComponent(g.label+"の通常授業")}">
+          <strong>${esc(g.label)} <b>${year}年生</b></strong>
+          <small>通常授業　${won}／${total}問 正解</small>${progressBar(won, total)}
+          <span>${year === 6 ? "全問クリア！ 復習する" : "あと"+left+"問で"+(year+1)+"年生"} →</span></a>`;
+      }).join("") + '</div>' + lessonCards(found) + '<a class="btn ghost" href="#/skills">目利き力診断へ</a>';
   }
   function todayKey() {
     return new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
@@ -325,15 +343,24 @@
   }
   function huntPanel(result) {
     const found = collection(), n = DB.questions.filter(q => found[q.id]).length;
-    const {level, current, next} = rank(n), run = dailyRun();
+    const run = dailyRun(), lessons = DB.meta.specialLessons;
+    const earned = lessons.filter(l => finished(l, found)).length;
+    const grades = DB.meta.genres.map(g => ({g, ...schoolYear(g, found)}));
+    const last = result && session && DB.qById[session.ids[session.ids.length-1]];
+    const focus = grades.find(r => last && r.g.id === last.genre) ||
+      grades.slice().sort((a,b) => b.year-a.year || b.won-a.won)[0];
+    const message = !grades.some(r => r.won) ? "好きな授業から始めよう。僕も今日から1年生！" :
+      focus.year < 6 ? esc(focus.g.label)+"は通常授業であと"+focus.left+"問正解すると"+(focus.year+1)+"年生。一緒に進級しよう！" :
+      esc(focus.g.label)+"の通常授業をクリア！ 特別授業も一緒にのぞいてみよう。";
     const action = run.done ? "今日の結果を見る" : run.i || Object.keys(run.answers).length ? "続きから挑戦" : "今日のお宝に挑戦";
     return `<section class="hunt">
-      <div class="hunt-rank"><strong>Lv.${level}　${current[1]}</strong><b>${10*n} EXP</b></div>
-      ${progressBar(n, DB.questions.length)}
-      <div class="hunt-buddy">${pose("kawauso", current[2])}<div><b>カワウソのかわのすけ</b><br>${current[3]}</div></div>
+      <div class="hunt-rank"><strong>${esc(focus.g.label)+"　"+focus.year+"年生"}</strong><b>お宝 ${n}枚</b></div>
+      <div class="hunt-buddy">${pose("kawauso", focus.year === 6 ? "joy" : ["run","research","shopping","fire","good"][focus.year-1])}<div><b>カワウソのかわのすけ</b><br>${message}</div></div>
+      <a class="school-row" href="#/report">通知表を見る <span>${grades.filter(r=>r.year===6).length}ジャンルで6年生 →</span></a>
+      <a class="school-row special" href="#/quiz">特別授業 <span>修了バッジ ${earned}／${lessons.length} →</span></a>
       ${result ? "" : `<a class="btn primary big" href="#/quiz/play?daily=1">${action}<small>${run.done ? "本日クリア！ 明日また新しい3問" : "全3問 ・ 約3分"}</small></a>`}
       <div class="hunt-links"><a href="#/treasure">お宝図鑑　${n}/${DB.questions.length}</a><a href="#/skills">目利き力診断 →</a></div>
-      <small>${next ? "あと" + (next[0]-n) + "枚で「" + next[1] + "」" : "図鑑完成！"}　初正解で1枚・10 EXP</small>
+      <small>初めて正解した問題ごとに、お宝が1枚増えます。</small>
     </section>`;
   }
   function viewHunt(skills) {
@@ -617,12 +644,13 @@
   function viewQuizHome() {
     var last = store("hiden-last") || {};
     var html = "<h1>" + esc(DB.meta.quizTitle) + "</h1>" +
+      '<a class="school-row" href="#/report">通知表を見る →</a>' + lessonCards(collection()) + '<h2>通常授業</h2>' +
       '<div class="drill-intro"><p>読むだけで終わらず、ちょっと腕試し！<br>かわのすけと一緒に「自分ならどうする？」を考えてみよう。<br>迷ったら秘伝の書を見返してOK。答え合わせで、仕入れのコツをつかもう。</p></div>' +
       talk([{ who: "kawauso", text: "{name}、ジャンルを選んでね。答えると、まっちゃんが理由を教えてくれるよ。" }]) +
       '<label class="option"><input type="checkbox" id="opt-shuffle"' + (store("hiden-shuffle") ? " checked" : "") + "> 問題の順番をシャッフルする</label>" +
       '<div class="genre-grid">';
     DB.meta.genres.forEach(function (g) {
-      var n = DB.questions.filter(function (q) { return q.genre === g.id; }).length;
+      var n = g.regular.length;
       var l = last[g.id];
       html += '<a class="gbtn g-' + esc(g.part || g.id) + '" href="#/quiz/play?genre=' + esc(g.id) + '">' + icon(g.icon || g.id) +
         "<b>" + esc(g.label) + "</b><small>" + n + "問" + (l ? "・前回 " + l.score + "/" + l.total : "") + "</small></a>";
@@ -651,7 +679,7 @@
     } else {
       var g = params.genre || "all";
       key = g;
-      ids = DB.questions.filter(function (q) { return g === "all" || q.genre === g; }).map(function (q) { return q.id; });
+      ids = g === "all" ? DB.questions.map(q => q.id) : (genre(g).regular || []).slice();
       label = genre(g).label;
     }
     if (store("hiden-shuffle")) ids = shuffle(ids);
@@ -735,11 +763,14 @@
     session.answers[q.id] = payload;
     const found = collection();
     if (correct && !found[q.id]) {
-      const n = DB.questions.filter(item => found[item.id]).length;
+      const g = genre(q.genre), before = schoolYear(g, found).year;
       found[q.id] = true;
-      payload.reward = "図鑑に1枚追加！ ＋10 EXP";
-      if (rank(n+1).level > rank(n).level) payload.reward += "　Lv." + rank(n+1).level + " にアップ！";
-      if (rank(n+1).current[0] !== rank(n).current[0]) payload.reward += "　新称号「" + rank(n+1).current[1] + "」";
+      const after = schoolYear(g, found).year;
+      payload.reward = "お宝図鑑に1枚追加！";
+      if (after > before) payload.reward += "　"+g.label+"で"+after+"年生に進級！";
+      for (const l of DB.meta.specialLessons) {
+        if (l.ids.includes(q.id) && finished(l, found)) payload.reward += "　🏅 修了バッジ「"+l.badge+"」獲得！";
+      }
     }
     store("hiden-found", found);
     saveDaily();
@@ -1148,6 +1179,7 @@
         p[1] ? viewWork(p[1]) : viewWorkHome();
       nav = "work";
     }
+    else if (p[0] === "report") { html = viewReport(); nav = "quiz"; }
     else if (p[0] === "treasure" || p[0] === "skills") html = viewHunt(p[0] === "skills");
     else if (p[0] === "sources") html = viewSources();
     else if (p[0] === "updates") html = viewUpdates();

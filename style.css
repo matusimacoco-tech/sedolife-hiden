@@ -545,3 +545,21 @@ body.locked .topnav, body.locked .footer a { display: none; }
   .topnav a { min-height: 40px; padding: 0 7px; font-size: .8rem; }
   .brand { font-size: clamp(.68rem, 3.5vw, .92rem); letter-spacing: -.01em; }
 }
+
+/* 通知表と特別授業 */
+.school-row, .school-subject {
+  display: flex; gap: 4px 10px; flex-wrap: wrap; justify-content: space-between;
+  background: var(--accent-soft); color: var(--accent-dark); border-radius: 14px;
+  padding: 12px 14px; margin: 8px 0; font-weight: 700; text-decoration: none;
+}
+.school-row span { font-size: .88rem; align-self: center; }
+.school-row.special, .school-badge.earned { background: #fff1bd; color: #704000; }
+.school-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,260px),1fr)); gap: 12px; }
+.school-subject { flex-direction: column; flex-wrap: nowrap; margin: 0; background: white; border: 2px solid var(--line); }
+.school-subject strong { display: flex; flex-wrap: wrap; justify-content: space-between; }
+.school-subject b { color: var(--primary-dark); }
+.school-subject small, .school-badge { color: var(--muted); }
+.school-subject span, .school-badge { font-size: .9rem; }
+.school-subject:hover, .school-row:hover { border-color: var(--accent); text-decoration: underline; }
+.school-badge { padding: 8px 10px; border-radius: 10px; background: var(--matchan-soft); }
+.lesson-card h3 { margin: 4px 0; }
