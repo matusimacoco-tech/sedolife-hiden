@@ -1,0 +1,2057 @@
+{
+ "note": "表紙の「◯◯さん、おかえり！」のあとに出す「今日のひとコマ」（2026-12-22 まっちゃんの指示で、ChatGPTと壁打ちして決めた形）。dates（月-日）が最優先。それ以外は common を上から順に出し、4話に1話は季節（seasons）の話をはさむ。[ ] の中に2日分あるものは2日続きの話。teaser は前の日の「あしたの予告」に出るので、答えやオチを書かず、その日の中身と必ず合わせる。to（秘伝の書の項目ID）は学びの日だけ付け、付けない日があってよい。まっちゃんの実体験としては書かない。",
+ "start": "2026-12-22",
+ "dates": {
+  "12-22": {
+   "teaser": "夜がいちばん長い日、かわちゃんの計算。",
+   "lines": [
+    {
+     "who": "kawauso",
+     "text": "冬至は夜が長いから、いつもより長く寝ていいんだよね？"
+    },
+    {
+     "who": "matchan",
+     "text": "誰が決めたの？"
+    },
+    {
+     "who": "kawauso",
+     "text": "太陽。"
+    }
+   ]
+  },
+  "12-23": {
+   "teaser": "サンタさんの袋を見た、二人の第一声。",
+   "lines": [
+    {
+     "who": "kawauso",
+     "text": "サンタさんの袋、かなり使い込んでるね。",
+     "face": "think"
+    },
+    {
+     "who": "matchan",
+     "text": "底の状態が気になるな。"
+    },
+    {
+     "who": "kawauso",
+     "text": "僕たち、見るところがおかしいね。"
+    }
+   ]
+  },
+  "12-24": {
+   "teaser": "イブの夜、かわちゃんが靴下を用意した。",
+   "lines": [
+    {
+     "who": "kawauso",
+     "text": "靴下、いちばん大きいのを用意したよ。",
+     "face": "happy"
+    },
+    {
+     "who": "matchan",
+     "text": "それ、ロングブーツだよ。"
+    },
+    {
+     "who": "kawauso",
+     "text": "状態は確認ずみ。穴なし。"
+    }
+   ]
+  },
+  "12-25": {
+   "teaser": "枕元に、何か届いたらしい。",
+   "lines": [
+    {
+     "who": "kawauso",
+     "text": "朝起きたら、枕元に箱が！",
+     "face": "happy"
+    },
+    {
+     "who": "matchan",
+     "text": "おお、中身は？"
+    },
+    {
+     "who": "kawauso",
+     "text": "きのう自分で置いた、発送用の空き箱だった。"
+    }
+   ]
+  },
+  "12-26": {
+   "teaser": "クリスマスの次の日、町の変わり身が早すぎる件。",
+   "lines": [
+    {
+     "who": "kawauso",
+     "text": "きのうまでツリーだった場所が、もう門松になってる。",
+     "face": "think"
+    },
+    {
+     "who": "matchan",
+     "text": "早いよね。"
+    },
+    {
+     "who": "kawauso",
+     "text": "僕の気持ちだけ、まだ25日の在庫。"
+    }
+   ]
+  },
+  "12-27": {
+   "teaser": "かわちゃんの大掃除、5分で止まる。",
+   "lines": [
+    {
+     "who": "kawauso",
+     "text": "大掃除、始めたよ！"
+    },
+    {
+     "who": "matchan",
+     "text": "おっ、どこまで進んだ？"
+    },
+    {
+     "who": "kawauso",
+     "text": "出てきた昔の写真の、3冊目。"
+    }
+   ]
+  },
+  "12-28": {
+   "teaser": "押し入れの奥から出てきた黒いバッグ。その正体は？",
+   "lines": [
+    {
+     "who": "kawauso",
+     "text": "押し入れから黒いバッグが出てきた。本革かな？",
+     "face": "think"
+    },
+    {
+     "who": "matchan",
+     "text": "まず触ってみよう。切り口と、表面の模様も近くで見て。"
+    },
+    {
+     "who": "kawauso",
+     "text": "あっ、中から3年前のレシート。"
+    }
+   ],
+   "to": "bag-material"
+  },
+  "12-29": {
+   "teaser": "「いつか着る」の「いつか」は、いつ来る？",
+   "lines": [
+    {
+     "who": "kawauso",
+     "text": "この服、いつか着ると思って取ってあるんだ。",
+     "face": "think"
+    },
+    {
+     "who": "matchan",
+     "text": "いつから？"
+    },
+    {
+     "who": "kawauso",
+     "text": "「いつか」が始まったのは、だいぶ前。"
+    }
+   ]
+  },
+  "12-30": {
+   "teaser": "今年もあと2日。かわちゃんの来年の目標が決まる。",
+   "lines": [
+    {
+     "who": "kawauso",
+     "text": "来年の目標、決めたよ。早起き！",
+     "face": "happy"
+    },
+    {
+     "who": "matchan",
+     "text": "いいね。何時に起きるの？"
+    },
+    {
+     "who": "kawauso",
+     "text": "それは来年の僕が決める。"
+    }
+   ]
+  },
+  "12-31": {
+   "teaser": "大みそか、二人からひとこと。",
+   "lines": [
+    {
+     "who": "matchan",
+     "text": "今年も寄ってくれて、ありがとう。"
+    },
+    {
+     "who": "kawauso",
+     "text": "来年もここにいるからね。"
+    },
+    {
+     "who": "kawauso",
+     "text": "あと、そばは2杯目が本番。"
+    }
+   ]
+  },
+  "01-01": {
+   "teaser": "かわちゃんの初夢、まさかの仕入れ日和。",
+   "lines": [
+    {
+     "who": "kawauso",
+     "text": "あけましておめでとう！ 初夢は、棚いっぱいの本革バッグ！",
+     "face": "happy"
+    },
+    {
+     "who": "matchan",
+     "text": "おめでとう！ いい夢だね。値段は？",
+     "face": "joy"
+    },
+    {
+     "who": "kawauso",
+     "text": "値札を見る直前に、目が覚めた。"
+    }
+   ]
+  },
+  "01-02": {
+   "teaser": "福袋の前で、かわちゃんが動かない。",
+   "lines": [
+    {
+     "who": "kawauso",
+     "text": "福袋、中が見えないのに、なんで欲しくなるんだろう。",
+     "face": "think"
+    },
+    {
+     "who": "matchan",
+     "text": "見えないからだね。仕入れだと逆で、見えないものは決め手がない。"
+    },
+    {
+     "who": "kawauso",
+     "text": "じゃあ、これは趣味で。"
+    }
+   ],
+   "to": "kiso-3steps"
+  },
+  "01-03": {
+   "teaser": "お正月の最終日、かわちゃんの体に異変が。",
+   "lines": [
+    {
+     "who": "kawauso",
+     "text": "服が縮んだみたい。寒いからかな。",
+     "face": "think"
+    },
+    {
+     "who": "matchan",
+     "text": "おもち、何個食べた？"
+    },
+    {
+     "who": "kawauso",
+     "text": "服の話をしてるんだよ。"
+    }
+   ]
+  },
+  "01-07": {
+   "teaser": "七草がゆの、七つ目が出てこない。",
+   "lines": [
+    {
+     "who": "kawauso",
+     "text": "せり、なずな、ごぎょう、はこべら、ほとけのざ、すずな…。"
+    },
+    {
+     "who": "matchan",
+     "text": "あと一つ！"
+    },
+    {
+     "who": "kawauso",
+     "text": "しゃけ。"
+    }
+   ]
+  },
+  "02-03": {
+   "teaser": "豆まきで「外」に出したいもの。",
+   "lines": [
+    {
+     "who": "kawauso",
+     "text": "鬼は外！ 福は内！ レシートは…？",
+     "face": "happy"
+    },
+    {
+     "who": "matchan",
+     "text": "レシートは内。記録に使うからね。"
+    },
+    {
+     "who": "kawauso",
+     "text": "財布がパンパンな理由、それだ。"
+    }
+   ]
+  },
+  "02-14": {
+   "teaser": "チョコより長く残るもの。",
+   "lines": [
+    {
+     "who": "kawauso",
+     "text": "チョコの箱って、何かに使えそうだよね。"
+    },
+    {
+     "who": "matchan",
+     "text": "去年の箱は、何に使ったの？"
+    },
+    {
+     "who": "kawauso",
+     "text": "今年の箱と一緒に、保管してる。"
+    }
+   ]
+  },
+  "02-22": {
+   "teaser": "ネコの日に、カワウソが言いたいこと。",
+   "lines": [
+    {
+     "who": "kawauso",
+     "text": "今日はネコの日だって。",
+     "face": "think"
+    },
+    {
+     "who": "matchan",
+     "text": "かわいいよね、ネコ。"
+    },
+    {
+     "who": "kawauso",
+     "text": "カワウソの日も5月にあるからね。最終水曜。メモした？"
+    }
+   ]
+  },
+  "03-03": {
+   "teaser": "ひな人形を見た、かわちゃんの着眼点。",
+   "lines": [
+    {
+     "who": "kawauso",
+     "text": "おひなさまの着物、何枚重ねてるの？",
+     "face": "think"
+    },
+    {
+     "who": "matchan",
+     "text": "たくさんだね。"
+    },
+    {
+     "who": "kawauso",
+     "text": "タグを確認する人、たいへんだ。"
+    }
+   ]
+  },
+  "04-01": {
+   "teaser": "今日だけは、かわちゃんの話を半分で聞いてほしい。",
+   "lines": [
+    {
+     "who": "kawauso",
+     "text": "まっちゃん！ 僕、実はラッコなんだ！",
+     "face": "happy"
+    },
+    {
+     "who": "matchan",
+     "text": "エイプリルフールだね。"
+    },
+    {
+     "who": "kawauso",
+     "text": "言ってて、自分がいちばん傷ついた。"
+    }
+   ]
+  },
+  "05-05": {
+   "teaser": "こいのぼりを見上げて、かわちゃんが黙った。",
+   "lines": [
+    {
+     "who": "kawauso",
+     "text": "……。",
+     "face": "think"
+    },
+    {
+     "who": "matchan",
+     "text": "かわちゃん、あれは食べられないよ。"
+    },
+    {
+     "who": "kawauso",
+     "text": "大きさだけ確認してた。"
+    }
+   ]
+  },
+  "06-01": {
+   "teaser": "衣替えで、去年の自分から届いたもの。",
+   "lines": [
+    {
+     "who": "kawauso",
+     "text": "冬のコートのポケットから、500円玉！",
+     "face": "happy"
+    },
+    {
+     "who": "matchan",
+     "text": "去年のかわちゃん、いい仕事したね。"
+    },
+    {
+     "who": "kawauso",
+     "text": "今年の僕も、何か入れとく。"
+    }
+   ]
+  },
+  "07-07": {
+   "teaser": "短冊に書いた願いごと、枠が足りない。",
+   "lines": [
+    {
+     "who": "kawauso",
+     "text": "願いごと、短冊に入りきらないや。",
+     "face": "think"
+    },
+    {
+     "who": "matchan",
+     "text": "1つにしぼろうか。"
+    },
+    {
+     "who": "kawauso",
+     "text": "「短冊を大きくしてください」。"
+    }
+   ]
+  },
+  "08-11": {
+   "teaser": "山の日に、かわちゃんは川へ行く。",
+   "lines": [
+    {
+     "who": "matchan",
+     "text": "今日は山の日だよ。"
+    },
+    {
+     "who": "kawauso",
+     "text": "うん、だから川に来た。山から流れてくるからね。"
+    },
+    {
+     "who": "matchan",
+     "text": "……ちょっと納得しちゃった。"
+    }
+   ]
+  },
+  "09-02": {
+   "teaser": "「く・つ」の日。はだしの相棒が語る靴。",
+   "lines": [
+    {
+     "who": "kawauso",
+     "text": "今日は靴の日。靴は裏返して見るのが大事なんだよね。"
+    },
+    {
+     "who": "matchan",
+     "text": "よく覚えてたね。"
+    },
+    {
+     "who": "kawauso",
+     "text": "はだしだと、自分の裏を見ればすむけど。"
+    }
+   ],
+   "to": "pumps-condition"
+  },
+  "10-31": {
+   "teaser": "かわちゃんの仮装、だれも気づかない。",
+   "lines": [
+    {
+     "who": "kawauso",
+     "text": "仮装してきたよ！ 何か分かる？",
+     "face": "happy"
+    },
+    {
+     "who": "matchan",
+     "text": "うーん、いつものかわちゃんに見えるけど。"
+    },
+    {
+     "who": "kawauso",
+     "text": "毛並みのいいカワウソ。"
+    }
+   ]
+  },
+  "11-03": {
+   "teaser": "文化の日、かわちゃんが文化的になった。",
+   "lines": [
+    {
+     "who": "kawauso",
+     "text": "今日は文化の日だから、本を読むよ。"
+    },
+    {
+     "who": "matchan",
+     "text": "いいね。何の本？"
+    },
+    {
+     "who": "kawauso",
+     "text": "枕にちょうどいい厚さの本。"
+    }
+   ]
+  },
+  "11-11": {
+   "teaser": "かわちゃんが考えた、11月11日の記念日。",
+   "lines": [
+    {
+     "who": "kawauso",
+     "text": "今日は、ししゃもの日だね！",
+     "face": "happy"
+    },
+    {
+     "who": "matchan",
+     "text": "そんな記念日、あったっけ？"
+    },
+    {
+     "who": "kawauso",
+     "text": "今、4本並べて制定した。"
+    }
+   ]
+  }
+ },
+ "common": [
+  [
+   {
+    "teaser": "かわちゃんの「今日は見るだけ」宣言。",
+    "lines": [
+     {
+      "who": "kawauso",
+      "text": "今日は見るだけ。絶対に買わない。"
+     },
+     {
+      "who": "matchan",
+      "text": "なんでカゴ持ってるの？"
+     },
+     {
+      "who": "kawauso",
+      "text": "見るものが多いから。"
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "teaser": "同じバッグが2つ。片方だけ、なぜか半額。",
+    "lines": [
+     {
+      "who": "kawauso",
+      "text": "同じバッグなのに、こっちは半額だ！",
+      "face": "happy"
+     },
+     {
+      "who": "matchan",
+      "text": "ちょっと、中を見てみようか。"
+     },
+     {
+      "who": "kawauso",
+      "text": "えっ、外はこんなにきれいなのに？",
+      "face": "think"
+     }
+    ]
+   },
+   {
+    "teaser": "半額のバッグ、ファスナーを開けたら…？",
+    "lines": [
+     {
+      "who": "matchan",
+      "text": "半額のバッグ、内側がベタついてるね。"
+     },
+     {
+      "who": "kawauso",
+      "text": "外からは、まったく分からなかった。",
+      "face": "think"
+     },
+     {
+      "who": "kawauso",
+      "text": "僕も内側は見せないタイプ。"
+     }
+    ],
+    "to": "bag-condition"
+   }
+  ],
+  [
+   {
+    "teaser": "帰ろうとした時に限って、起きること。",
+    "lines": [
+     {
+      "who": "kawauso",
+      "text": "帰ろうとすると、いい商品が見つかるんだ。"
+     },
+     {
+      "who": "matchan",
+      "text": "じゃあ、帰ろうか。"
+     },
+     {
+      "who": "kawauso",
+      "text": "その作戦で、あと3周しよう。"
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "teaser": "かわちゃん、千円の重さがおかしい。",
+    "lines": [
+     {
+      "who": "kawauso",
+      "text": "千円のランチかあ。ちょっと高いなあ。",
+      "face": "think"
+     },
+     {
+      "who": "matchan",
+      "text": "手に持ってる五千円のバッグは？"
+     },
+     {
+      "who": "kawauso",
+      "text": "これは安い。"
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "teaser": "「毛 100%」。で、だれの毛？",
+    "lines": [
+     {
+      "who": "kawauso",
+      "text": "「毛 100%」だって。ウールだよね？",
+      "face": "think"
+     },
+     {
+      "who": "matchan",
+      "text": "実は、それだけじゃ決められないんだ。"
+     },
+     {
+      "who": "kawauso",
+      "text": "僕の毛も入る？"
+     },
+     {
+      "who": "matchan",
+      "text": "入らない。"
+     }
+    ],
+    "to": "coat-material"
+   }
+  ],
+  [
+   {
+    "teaser": "かわちゃんが、試着室から出てこない。",
+    "lines": [
+     {
+      "who": "kawauso",
+      "text": "まっちゃん…このコート、1つだけ問題がある。",
+      "face": "think"
+     },
+     {
+      "who": "matchan",
+      "text": "サイズ？ 色？"
+     },
+     {
+      "who": "kawauso",
+      "text": "もっと、深刻なやつ。",
+      "face": "think"
+     }
+    ]
+   },
+   {
+    "teaser": "試着室のカーテンが、ついに開く。",
+    "lines": [
+     {
+      "who": "kawauso",
+      "text": "コートを着たら、しっぽが出ない。"
+     },
+     {
+      "who": "matchan",
+      "text": "人間用だからね。"
+     },
+     {
+      "who": "kawauso",
+      "text": "出品するとき「しっぽ穴なし」って書いて。"
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "teaser": "検索のしすぎで、かわちゃんのスマホに異変。",
+    "lines": [
+     {
+      "who": "kawauso",
+      "text": "最近、広告がパンプスばっかりなんだ。",
+      "face": "think"
+     },
+     {
+      "who": "matchan",
+      "text": "調べものの成果だね。"
+     },
+     {
+      "who": "kawauso",
+      "text": "23cmをすすめられても、僕は6cm。"
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "teaser": "靴の棚の前で、手を出さずに分かること。",
+    "lines": [
+     {
+      "who": "kawauso",
+      "text": "靴が100足。1足ずつ見たら日が暮れるね。",
+      "face": "think"
+     },
+     {
+      "who": "matchan",
+      "text": "手に取る前に、2つだけ見るといいよ。"
+     },
+     {
+      "who": "kawauso",
+      "text": "値段と…かわいさ？"
+     },
+     {
+      "who": "matchan",
+      "text": "違うんだなあ。"
+     }
+    ],
+    "to": "pumps-order"
+   }
+  ],
+  [
+   {
+    "teaser": "出品中の9,800円。かわちゃんが喜ぶには早い理由。",
+    "lines": [
+     {
+      "who": "kawauso",
+      "text": "同じバッグが9,800円で出てる！ 決まりだね！",
+      "face": "happy"
+     },
+     {
+      "who": "matchan",
+      "text": "それ、まだ売れてないよ。"
+     },
+     {
+      "who": "kawauso",
+      "text": "値段じゃなくて、願いごとだった。"
+     }
+    ],
+    "to": "kiso-market-research"
+   }
+  ],
+  [
+   {
+    "teaser": "かわちゃん、新しい専門用語を発表する。",
+    "lines": [
+     {
+      "who": "kawauso",
+      "text": "これは「購入前最終巡回確認」だね。"
+     },
+     {
+      "who": "matchan",
+      "text": "さっきの棚に戻りたいだけでしょ。"
+     },
+     {
+      "who": "kawauso",
+      "text": "専門的にはそう言う。"
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "teaser": "まっちゃんが見ていなかった、最後の1枚。",
+    "lines": [
+     {
+      "who": "matchan",
+      "text": "この靴の写真、表面はきれいだね。"
+     },
+     {
+      "who": "kawauso",
+      "text": "まっちゃん、1枚だけ飛ばした写真があるよ。",
+      "face": "think"
+     },
+     {
+      "who": "matchan",
+      "text": "えっ、どれ？"
+     }
+    ]
+   },
+   {
+    "teaser": "飛ばした写真に写っていた、ヒールの先。",
+    "lines": [
+     {
+      "who": "kawauso",
+      "text": "裏返した写真。ヒールの先、芯が見えてる。"
+     },
+     {
+      "who": "matchan",
+      "text": "本当だ。かわちゃんに一本取られた。"
+     },
+     {
+      "who": "kawauso",
+      "text": "もう一本、いっとく？",
+      "face": "happy"
+     }
+    ],
+    "to": "pumps-condition"
+   }
+  ],
+  [
+   {
+    "teaser": "商品撮影の日、主役が入れかわる。",
+    "lines": [
+     {
+      "who": "kawauso",
+      "text": "写真って、明るさが大事なんだね。"
+     },
+     {
+      "who": "matchan",
+      "text": "うん、商品が見やすくなるよ。"
+     },
+     {
+      "who": "kawauso",
+      "text": "次、僕の番ね。左の顔でお願い。"
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "teaser": "ポケットの多いバッグに、かわちゃんが負けた。",
+    "lines": [
+     {
+      "who": "kawauso",
+      "text": "このバッグ、ポケットが8個もある！",
+      "face": "happy"
+     },
+     {
+      "who": "matchan",
+      "text": "便利だね。"
+     },
+     {
+      "who": "kawauso",
+      "text": "鍵を入れたポケットが、分からなくなった。",
+      "face": "think"
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "teaser": "ツヤツヤの靴を前に、二人の意見が割れた。",
+    "lines": [
+     {
+      "who": "kawauso",
+      "text": "エナメルだ！ 革だね！"
+     },
+     {
+      "who": "matchan",
+      "text": "エナメルは「ツヤの仕上げ」の名前なんだ。"
+     },
+     {
+      "who": "kawauso",
+      "text": "じゃあ、中身は…？",
+      "face": "think"
+     }
+    ],
+    "to": "pumps-material"
+   }
+  ],
+  [
+   {
+    "teaser": "3,000円が9,800円に。電卓を持ったかわちゃん。",
+    "lines": [
+     {
+      "who": "kawauso",
+      "text": "3,000円で買って9,800円。もうけは6,800円！",
+      "face": "happy"
+     },
+     {
+      "who": "matchan",
+      "text": "引くもの、あと2つあるよ。"
+     },
+     {
+      "who": "kawauso",
+      "text": "1つは…お昼ごはん？",
+      "face": "think"
+     },
+     {
+      "who": "matchan",
+      "text": "それは自分で払おう。"
+     }
+    ],
+    "to": "kiso-profit-calc"
+   }
+  ],
+  [
+   {
+    "teaser": "忘れ物を取りに戻った、かわちゃんの2時間。",
+    "lines": [
+     {
+      "who": "kawauso",
+      "text": "店に傘を忘れたから、取りに行ってくる。"
+     },
+     {
+      "who": "matchan",
+      "text": "いってらっしゃい。…遅かったね。"
+     },
+     {
+      "who": "kawauso",
+      "text": "傘、また忘れた。",
+      "face": "think"
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "teaser": "音で居場所が分かる財布。",
+    "lines": [
+     {
+      "who": "kawauso",
+      "text": "この財布、歩くたびにジャラジャラ鳴るよ。",
+      "face": "think"
+     },
+     {
+      "who": "matchan",
+      "text": "なくしても、見つけやすそうだね。"
+     },
+     {
+      "who": "kawauso",
+      "text": "僕がどこにいるかも、バレるね。"
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "teaser": "一致したのに、うれしくない二人。",
+    "lines": [
+     {
+      "who": "matchan",
+      "text": "せーので、気になる商品を指さそう。"
+     },
+     {
+      "who": "kawauso",
+      "text": "せーのっ！"
+     },
+     {
+      "who": "matchan",
+      "text": "……それ、店員さんの私物だね。"
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "teaser": "似たバッグが30個。「これだ」はどれ？",
+    "lines": [
+     {
+      "who": "kawauso",
+      "text": "検索したら、似たバッグが30個も出てきた。",
+      "face": "think"
+     },
+     {
+      "who": "matchan",
+      "text": "比べるのは、条件が近いものだけでいいよ。"
+     },
+     {
+      "who": "kawauso",
+      "text": "色が近い。値段が高い。夢がある。"
+     },
+     {
+      "who": "matchan",
+      "text": "後ろ2つは条件じゃないね。"
+     }
+    ],
+    "to": "bag-research"
+   }
+  ],
+  [
+   {
+    "teaser": "段ボールを前に、かわちゃんが動かなくなった。",
+    "lines": [
+     {
+      "who": "kawauso",
+      "text": "この段ボール、すごくいい。",
+      "face": "think"
+     },
+     {
+      "who": "matchan",
+      "text": "発送に使うから、とっておこう。"
+     },
+     {
+      "who": "kawauso",
+      "text": "いや、入りたい。"
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "teaser": "深夜0時、かわちゃんから届いた1通。",
+    "lines": [
+     {
+      "who": "kawauso",
+      "text": "「まっちゃん、大発見した。明日話すね」"
+     },
+     {
+      "who": "matchan",
+      "text": "気になって、眠れないんだけど。"
+     }
+    ]
+   },
+   {
+    "teaser": "かわちゃんの「大発見」、ついに発表。",
+    "lines": [
+     {
+      "who": "matchan",
+      "text": "で、大発見って何だったの？"
+     },
+     {
+      "who": "kawauso",
+      "text": "家のクローゼットに、着てない服がある。",
+      "face": "happy"
+     },
+     {
+      "who": "matchan",
+      "text": "全国の人が知ってるやつ。"
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "teaser": "「欲しい」を言わないための、長い説明。",
+    "lines": [
+     {
+      "who": "kawauso",
+      "text": "これは仕入れ兼、研究用兼、資料用だね。"
+     },
+     {
+      "who": "matchan",
+      "text": "欲しいんだね。"
+     },
+     {
+      "who": "kawauso",
+      "text": "「兼」の1つに入れといて。"
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "teaser": "大きなロゴが、こっちを見ている。",
+    "lines": [
+     {
+      "who": "kawauso",
+      "text": "有名ブランドのロゴだ！ これはお宝！",
+      "face": "happy"
+     },
+     {
+      "who": "matchan",
+      "text": "先に見る場所が4つあるよ。"
+     },
+     {
+      "who": "kawauso",
+      "text": "ロゴは？",
+      "face": "think"
+     },
+     {
+      "who": "matchan",
+      "text": "その4つに入ってない。"
+     }
+    ],
+    "to": "bag-order"
+   }
+  ],
+  [
+   {
+    "teaser": "利益千円を、かわちゃん流に両替すると？",
+    "lines": [
+     {
+      "who": "kawauso",
+      "text": "利益千円って、アジ何匹分？"
+     },
+     {
+      "who": "matchan",
+      "text": "日によるね。"
+     },
+     {
+      "who": "kawauso",
+      "text": "魚も、相場を調べるのか…。",
+      "face": "think"
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "teaser": "計算が苦手な日の、かわちゃんの名案。",
+    "lines": [
+     {
+      "who": "kawauso",
+      "text": "月10万円って、大きすぎて想像できないや。",
+      "face": "think"
+     },
+     {
+      "who": "matchan",
+      "text": "1点の利益で割ると、点数で見えてくるよ。"
+     },
+     {
+      "who": "kawauso",
+      "text": "1点10万円なら、1点。"
+     },
+     {
+      "who": "matchan",
+      "text": "割り算は合ってる。"
+     }
+    ],
+    "to": "kiso-monthly-goal"
+   }
+  ],
+  [
+   {
+    "teaser": "値札の下に残っていた、前の値段の気配。",
+    "lines": [
+     {
+      "who": "kawauso",
+      "text": "値札の下に、はがした跡がある。",
+      "face": "think"
+     },
+     {
+      "who": "matchan",
+      "text": "あるある。気になるよね。"
+     },
+     {
+      "who": "kawauso",
+      "text": "前の値段、そっと教えてくれないかな。"
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "teaser": "まっちゃんが、めずらしく迷子。",
+    "lines": [
+     {
+      "who": "kawauso",
+      "text": "まっちゃん、出口はそっちじゃないよ。",
+      "face": "think"
+     },
+     {
+      "who": "matchan",
+      "text": "知ってる。もう1回、バッグの棚を通るだけ。"
+     },
+     {
+      "who": "kawauso",
+      "text": "専門用語のやつだ。"
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "teaser": "1件だけ、とびぬけて高く売れていた。",
+    "lines": [
+     {
+      "who": "kawauso",
+      "text": "2万円で売れてるのがある！",
+      "face": "happy"
+     },
+     {
+      "who": "matchan",
+      "text": "ほかのは？"
+     },
+     {
+      "who": "kawauso",
+      "text": "6千円、6千円、7千円…。",
+      "face": "think"
+     },
+     {
+      "who": "kawauso",
+      "text": "2万円の人、何があったんだろう。"
+     }
+    ],
+    "to": "kiso-market-research"
+   }
+  ],
+  [
+   {
+    "teaser": "お店のBGMが、頭から離れない。",
+    "lines": [
+     {
+      "who": "kawauso",
+      "text": "お店の歌が、ずっと頭で流れてる。",
+      "face": "think"
+     },
+     {
+      "who": "matchan",
+      "text": "分かる。帰っても続くよね。"
+     },
+     {
+      "who": "kawauso",
+      "text": "歌詞はもう、店員さんより覚えてる。"
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "teaser": "角っこを見るだけで、分かることがある。",
+    "lines": [
+     {
+      "who": "kawauso",
+      "text": "正面はピカピカ。文句なし！"
+     },
+     {
+      "who": "matchan",
+      "text": "四隅も見てみて。"
+     },
+     {
+      "who": "kawauso",
+      "text": "…正面だけ見て帰ればよかった。",
+      "face": "think"
+     }
+    ],
+    "to": "bag-condition"
+   }
+  ],
+  [
+   {
+    "teaser": "かわちゃん、フリマの説明文に挑戦する。",
+    "lines": [
+     {
+      "who": "kawauso",
+      "text": "説明文、書けたよ。「とてもいい。すごくいい」"
+     },
+     {
+      "who": "matchan",
+      "text": "サイズと状態は？"
+     },
+     {
+      "who": "kawauso",
+      "text": "「いい」。"
+     }
+    ]
+   },
+   {
+    "teaser": "書き直した説明文、2回目の提出。",
+    "lines": [
+     {
+      "who": "kawauso",
+      "text": "書き直した。「幅30cm。角に小さなスレ」"
+     },
+     {
+      "who": "matchan",
+      "text": "おお、すごく伝わる！",
+      "face": "joy"
+     },
+     {
+      "who": "kawauso",
+      "text": "「それでも、いい」。"
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "teaser": "迷った時に、かわちゃんが使う最終手段。",
+    "lines": [
+     {
+      "who": "kawauso",
+      "text": "迷うなあ。コインで決めようかな。",
+      "face": "think"
+     },
+     {
+      "who": "matchan",
+      "text": "見送る条件を先に決めておくと、迷わないよ。"
+     },
+     {
+      "who": "kawauso",
+      "text": "コインは、見送っていい？"
+     }
+    ],
+    "to": "kiso-skip-rules"
+   }
+  ],
+  [
+   {
+    "teaser": "カワウソの手に、人間の手袋。",
+    "lines": [
+     {
+      "who": "kawauso",
+      "text": "この手袋、あったかい！",
+      "face": "happy"
+     },
+     {
+      "who": "matchan",
+      "text": "試着したんだ。"
+     },
+     {
+      "who": "kawauso",
+      "text": "ただ、指が全部あまる。",
+      "face": "think"
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "teaser": "「あと5分」が終わらない夜。",
+    "lines": [
+     {
+      "who": "kawauso",
+      "text": "あと5分だけ、検索したら寝る。"
+     },
+     {
+      "who": "matchan",
+      "text": "それ、1時間前にも聞いたよ。"
+     },
+     {
+      "who": "kawauso",
+      "text": "あれは別の5分。"
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "teaser": "とがったつま先に、正式な名前がある。",
+    "lines": [
+     {
+      "who": "kawauso",
+      "text": "つま先がシュッとした靴、何て検索するの？",
+      "face": "think"
+     },
+     {
+      "who": "kawauso",
+      "text": "「つま先 シュッ」？"
+     },
+     {
+      "who": "matchan",
+      "text": "惜しくはないかな。ちゃんと名前があるよ。"
+     }
+    ],
+    "to": "pumps-design"
+   }
+  ],
+  [
+   {
+    "teaser": "かわちゃんが選んだ、最初の3つ。",
+    "lines": [
+     {
+      "who": "matchan",
+      "text": "最初は、見るものを3つにしぼるといいよ。"
+     },
+     {
+      "who": "kawauso",
+      "text": "じゃあ、アジ、サバ、サンマ！",
+      "face": "happy"
+     },
+     {
+      "who": "matchan",
+      "text": "鮮魚コーナーは、担当外です。"
+     }
+    ],
+    "to": "kiso-3genre"
+   }
+  ],
+  [
+   {
+    "teaser": "二人の持ち物を、くらべてみたら。",
+    "lines": [
+     {
+      "who": "kawauso",
+      "text": "まっちゃんのバッグ、何が入ってるの？"
+     },
+     {
+      "who": "matchan",
+      "text": "財布と、スマホと、エコバッグ。"
+     },
+     {
+      "who": "kawauso",
+      "text": "僕のは、エコバッグとエコバッグ。"
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "teaser": "このコーナーの裏側を、少しだけ。",
+    "lines": [
+     {
+      "who": "kawauso",
+      "text": "「あしたの予告」って、だれが書いてるの？",
+      "face": "think"
+     },
+     {
+      "who": "matchan",
+      "text": "かわちゃんじゃないの？"
+     },
+     {
+      "who": "kawauso",
+      "text": "まっちゃんだと思ってた。"
+     },
+     {
+      "who": "matchan",
+      "text": "……。"
+     }
+    ]
+   }
+  ]
+ ],
+ "seasons": {
+  "winter": [
+   [
+    {
+     "teaser": "寒い朝の布団、かわちゃんの査定。",
+     "lines": [
+      {
+       "who": "kawauso",
+       "text": "この布団、手放せないなあ。"
+      },
+      {
+       "who": "matchan",
+       "text": "朝はみんなそう言う。"
+      },
+      {
+       "who": "kawauso",
+       "text": "出品するなら、春かな。"
+      }
+     ]
+    }
+   ],
+   [
+    {
+     "teaser": "ダウンのタグに「ナイロン100%」。羽はどこへ？",
+     "lines": [
+      {
+       "who": "kawauso",
+       "text": "「ナイロン100%」。じゃあ、羽は入ってない？",
+       "face": "think"
+      },
+      {
+       "who": "matchan",
+       "text": "見る行が違うかも。タグには続きがあるよ。"
+      },
+      {
+       "who": "kawauso",
+       "text": "2行目から読む派になろう。"
+      }
+     ],
+     "to": "down-ratio"
+    }
+   ],
+   [
+    {
+     "teaser": "ふわふわを触った、かわちゃんの判定。",
+     "lines": [
+      {
+       "who": "kawauso",
+       "text": "このファー、本物かな？ 触ってみるね。",
+       "face": "think"
+      },
+      {
+       "who": "matchan",
+       "text": "自分の毛と比べてるの？"
+      },
+      {
+       "who": "kawauso",
+       "text": "僕の勝ち。"
+      }
+     ],
+     "to": "down-fur"
+    }
+   ],
+   [
+    {
+     "teaser": "もこもこの上着の前で、二人が立ち止まる。",
+     "lines": [
+      {
+       "who": "kawauso",
+       "text": "もこもこのコートだ！ あったかそう！",
+       "face": "happy"
+      },
+      {
+       "who": "matchan",
+       "text": "それ、ムートンかもしれないね。"
+      },
+      {
+       "who": "kawauso",
+       "text": "羊？ 僕より先に就職してる。",
+       "face": "think"
+      }
+     ],
+     "to": "leather-mouton"
+    }
+   ],
+   [
+    {
+     "teaser": "静電気と、かわちゃんの戦い。",
+     "lines": [
+      {
+       "who": "kawauso",
+       "text": "ニットを見てたら、バチッときた。"
+      },
+      {
+       "who": "matchan",
+       "text": "冬の売り場あるあるだね。"
+      },
+      {
+       "who": "kawauso",
+       "text": "今ので、毛並みが2割増しに。"
+      }
+     ]
+    }
+   ],
+   [
+    {
+     "teaser": "ベルト通しだけが、残されていた。",
+     "lines": [
+      {
+       "who": "kawauso",
+       "text": "コートの腰に、小さな輪っかがある。",
+       "face": "think"
+      },
+      {
+       "who": "matchan",
+       "text": "いいところに気づいた。何が通ってたと思う？"
+      },
+      {
+       "who": "kawauso",
+       "text": "しっぽ？"
+      }
+     ],
+     "to": "coat-silhouette"
+    }
+   ],
+   [
+    {
+     "teaser": "厚着で出かけた、かわちゃんの誤算。",
+     "lines": [
+      {
+       "who": "kawauso",
+       "text": "寒いから、いっぱい着てきたよ。"
+      },
+      {
+       "who": "matchan",
+       "text": "お店の中、暖かいよ。"
+      },
+      {
+       "who": "kawauso",
+       "text": "試着より、脱ぐほうが長い。",
+       "face": "think"
+      }
+     ]
+    }
+   ],
+   [
+    {
+     "teaser": "似ている2着。N-2BとN-3Bの違いは？",
+     "lines": [
+      {
+       "who": "kawauso",
+       "text": "N-2BとN-3B。間違い探しみたい。",
+       "face": "think"
+      },
+      {
+       "who": "matchan",
+       "text": "いちばん早い目印があるよ。"
+      },
+      {
+       "who": "kawauso",
+       "text": "名前の数字。"
+      },
+      {
+       "who": "matchan",
+       "text": "タグを見れば、まあそうだね。"
+      }
+     ],
+     "to": "mil-types"
+    }
+   ]
+  ],
+  "spring": [
+   [
+    {
+     "teaser": "春の風が、かわちゃんの予定を決める。",
+     "lines": [
+      {
+       "who": "kawauso",
+       "text": "あったかい！ 今日は外を歩こう。",
+       "face": "happy"
+      },
+      {
+       "who": "matchan",
+       "text": "いいね、どこまで行く？"
+      },
+      {
+       "who": "kawauso",
+       "text": "気づいたら、いつもの店。"
+      }
+     ]
+    }
+   ],
+   [
+    {
+     "teaser": "紺色だらけの売り場に、キラッと光るもの。",
+     "lines": [
+      {
+       "who": "kawauso",
+       "text": "スーツ売り場、全部同じに見えるよ。",
+       "face": "think"
+      },
+      {
+       "who": "matchan",
+       "text": "袖口をざっと見てごらん。"
+      },
+      {
+       "who": "kawauso",
+       "text": "光った！ 小銭？",
+       "face": "happy"
+      }
+     ],
+     "to": "suit-navy-blazer"
+    }
+   ],
+   [
+    {
+     "teaser": "花粉の季節、カワウソの言い分。",
+     "lines": [
+      {
+       "who": "kawauso",
+       "text": "花粉って、目に見えないのに強いね。"
+      },
+      {
+       "who": "matchan",
+       "text": "上着は、入る前にはらうといいよ。"
+      },
+      {
+       "who": "kawauso",
+       "text": "僕は全身が上着。"
+      }
+     ]
+    }
+   ],
+   [
+    {
+     "teaser": "ジャケットとパンツの間に、はさまっていたもの。",
+     "lines": [
+      {
+       "who": "kawauso",
+       "text": "ジャケットとパンツの間に、何かいる。",
+       "face": "think"
+      },
+      {
+       "who": "matchan",
+       "text": "それ、うれしいやつだよ。"
+      },
+      {
+       "who": "kawauso",
+       "text": "中間管理職？"
+      }
+     ],
+     "to": "suit-set"
+    }
+   ],
+   [
+    {
+     "teaser": "新しいことを始める前に、かわちゃんが確認したこと。",
+     "lines": [
+      {
+       "who": "kawauso",
+       "text": "春だし、せどりを始めるぞ！",
+       "face": "happy"
+      },
+      {
+       "who": "matchan",
+       "text": "その前に、確認しておくことが3つあるよ。"
+      },
+      {
+       "who": "kawauso",
+       "text": "おやつの上限と…。"
+      },
+      {
+       "who": "matchan",
+       "text": "それは遠足。"
+      }
+     ],
+     "to": "kiso-legal"
+    }
+   ],
+   [
+    {
+     "teaser": "お花見で、かわちゃんが見ていたもの。",
+     "lines": [
+      {
+       "who": "matchan",
+       "text": "桜、きれいだね。"
+      },
+      {
+       "who": "kawauso",
+       "text": "うん。あの人のトート、逆台形だ。",
+       "face": "think"
+      },
+      {
+       "who": "matchan",
+       "text": "上を見よう、上を。"
+      }
+     ]
+    }
+   ],
+   [
+    {
+     "teaser": "冬物が、急に静かになる季節。",
+     "lines": [
+      {
+       "who": "kawauso",
+       "text": "冬のコート、今日はだれも見てないね。",
+       "face": "think"
+      },
+      {
+       "who": "matchan",
+       "text": "季節の終わりは、少し慎重にね。"
+      },
+      {
+       "who": "kawauso",
+       "text": "コートも今、同じことを考えてる。"
+      }
+     ],
+     "to": "outer-common"
+    }
+   ],
+   [
+    {
+     "teaser": "たくさんのタグが、いっせいに話しかけてくる。",
+     "lines": [
+      {
+       "who": "kawauso",
+       "text": "内側にタグが何枚もある。渋滞してる。",
+       "face": "think"
+      },
+      {
+       "who": "matchan",
+       "text": "見るところは4つだけだよ。"
+      },
+      {
+       "who": "kawauso",
+       "text": "信号をつけてほしい。"
+      }
+     ],
+     "to": "suit-tag-research"
+    }
+   ]
+  ],
+  "summer": [
+   [
+    {
+     "teaser": "真夏のダウン、かわちゃんの本気。",
+     "lines": [
+      {
+       "who": "kawauso",
+       "text": "真夏にダウンを見ると、暑いね。",
+       "face": "think"
+      },
+      {
+       "who": "matchan",
+       "text": "着なくても見られるよ。"
+      },
+      {
+       "who": "kawauso",
+       "text": "それ、先に言って。"
+      }
+     ]
+    }
+   ],
+   [
+    {
+     "teaser": "革ジャンについた白い点々。もしかして…？",
+     "lines": [
+      {
+       "who": "kawauso",
+       "text": "革ジャンに、白い点々がある。雪？",
+       "face": "think"
+      },
+      {
+       "who": "matchan",
+       "text": "夏だよ。じめじめした場所にあったのかもね。"
+      },
+      {
+       "who": "kawauso",
+       "text": "雪のほうがよかった。"
+      }
+     ],
+     "to": "leather-condition"
+    }
+   ],
+   [
+    {
+     "teaser": "クーラーの効いた店から、出られない。",
+     "lines": [
+      {
+       "who": "kawauso",
+       "text": "涼しいから、もう1周しよう。"
+      },
+      {
+       "who": "matchan",
+       "text": "本音が先に出てるよ。"
+      },
+      {
+       "who": "kawauso",
+       "text": "3周目からは、仕事。"
+      }
+     ]
+    }
+   ],
+   [
+    {
+     "teaser": "使ってないのに、なぜかベタつく。",
+     "lines": [
+      {
+       "who": "kawauso",
+       "text": "一度も使ってないのに、ベタベタしてる。",
+       "face": "think"
+      },
+      {
+       "who": "matchan",
+       "text": "時間がたつだけで傷む素材があるんだ。"
+      },
+      {
+       "who": "kawauso",
+       "text": "冷蔵庫のプリンと同じか。"
+      }
+     ],
+     "to": "kiso-material-tag"
+    }
+   ],
+   [
+    {
+     "teaser": "かわちゃん、かき氷の劣化を心配する。",
+     "lines": [
+      {
+       "who": "kawauso",
+       "text": "早く食べなきゃ！",
+       "face": "happy"
+      },
+      {
+       "who": "matchan",
+       "text": "急ぐと、頭がキーンとするよ。"
+      },
+      {
+       "who": "kawauso",
+       "text": "もう状態ランクが下がり始めてる！",
+       "face": "think"
+      }
+     ]
+    }
+   ],
+   [
+    {
+     "teaser": "脇の内側に、夏の思い出。",
+     "lines": [
+      {
+       "who": "kawauso",
+       "text": "このスーツ、外は完ぺき！"
+      },
+      {
+       "who": "matchan",
+       "text": "内側の脇も見てみよう。"
+      },
+      {
+       "who": "kawauso",
+       "text": "…去年も、暑かったんだね。",
+       "face": "think"
+      }
+     ],
+     "to": "suit-condition"
+    }
+   ],
+   [
+    {
+     "teaser": "肩ひもが、夏休みに入った。",
+     "lines": [
+      {
+       "who": "kawauso",
+       "text": "2WAYなのに、肩ひもがないよ。",
+       "face": "think"
+      },
+      {
+       "who": "matchan",
+       "text": "「ないまま売れた値段」を調べるのがコツ。"
+      },
+      {
+       "who": "kawauso",
+       "text": "1WAYとして、がんばってもらおう。"
+      }
+     ],
+     "to": "bag-research"
+    }
+   ],
+   [
+    {
+     "teaser": "カワウソ、夏だけの特技を語る。",
+     "lines": [
+      {
+       "who": "kawauso",
+       "text": "夏は、泳いで帰れるからいいよね。"
+      },
+      {
+       "who": "matchan",
+       "text": "仕入れた荷物は？"
+      },
+      {
+       "who": "kawauso",
+       "text": "……そこまで考えてなかった。",
+       "face": "think"
+      }
+     ]
+    }
+   ]
+  ],
+  "autumn": [
+   [
+    {
+     "teaser": "食欲の秋、かわちゃんの買い物メモ。",
+     "lines": [
+      {
+       "who": "kawauso",
+       "text": "メモどおりに買ってきたよ。"
+      },
+      {
+       "who": "matchan",
+       "text": "「バッグ、靴、サンマ、サンマ、サンマ」"
+      },
+      {
+       "who": "kawauso",
+       "text": "大事なことだから。"
+      }
+     ]
+    }
+   ],
+   [
+    {
+     "teaser": "コートの棚で、最初に見るのは？",
+     "lines": [
+      {
+       "who": "kawauso",
+       "text": "コートが全部、黒いかたまりに見える。",
+       "face": "think"
+      },
+      {
+       "who": "matchan",
+       "text": "まず、丈だけ見てみよう。"
+      },
+      {
+       "who": "kawauso",
+       "text": "目を細めるの、得意だよ。"
+      }
+     ],
+     "to": "coat-order"
+    }
+   ],
+   [
+    {
+     "teaser": "革ジャンの名前、まず3つだけ。",
+     "lines": [
+      {
+       "who": "kawauso",
+       "text": "革ジャンの名前は「革ジャン」だよね？"
+      },
+      {
+       "who": "matchan",
+       "text": "形ごとに、名前があるんだ。"
+      },
+      {
+       "who": "kawauso",
+       "text": "革ジャン一郎、二郎…。"
+      }
+     ],
+     "to": "leather-types"
+    }
+   ],
+   [
+    {
+     "teaser": "急に寒い日の、かわちゃんの服装。",
+     "lines": [
+      {
+       "who": "kawauso",
+       "text": "朝は寒い。昼は暑い。何を着ればいい？",
+       "face": "think"
+      },
+      {
+       "who": "matchan",
+       "text": "重ね着かな。"
+      },
+      {
+       "who": "kawauso",
+       "text": "僕は毛が1種類しかない。"
+      }
+     ]
+    }
+   ],
+   [
+    {
+     "teaser": "小さすぎる、ファスナーからの伝言。",
+     "lines": [
+      {
+       "who": "kawauso",
+       "text": "ファスナーに、何か書いてあるよ。",
+       "face": "think"
+      },
+      {
+       "who": "matchan",
+       "text": "年代を考える、ヒントのひとつになるんだ。"
+      },
+      {
+       "who": "kawauso",
+       "text": "まず、読める距離を調べないと。"
+      }
+     ],
+     "to": "mil-zipper"
+    }
+   ],
+   [
+    {
+     "teaser": "秋の夜長に、かわちゃんが始めたこと。",
+     "lines": [
+      {
+       "who": "kawauso",
+       "text": "秋の夜は長いから、日記を始めたよ。"
+      },
+      {
+       "who": "matchan",
+       "text": "続いてる？"
+      },
+      {
+       "who": "kawauso",
+       "text": "1日目を、3日かけて書いてる。"
+      }
+     ]
+    }
+   ],
+   [
+    {
+     "teaser": "ブーツの棚に、ゴムのついた靴。",
+     "lines": [
+      {
+       "who": "kawauso",
+       "text": "横にゴムがついたブーツ、何を見るの？",
+       "face": "think"
+      },
+      {
+       "who": "matchan",
+       "text": "ゴムが伸びきっていないか、だね。"
+      },
+      {
+       "who": "kawauso",
+       "text": "年末の僕のズボンと同じだ。"
+      }
+     ],
+     "to": "pumps-boots"
+    }
+   ],
+   [
+    {
+     "teaser": "「ラムっぽい」と言いかけて、止まった。",
+     "lines": [
+      {
+       "who": "kawauso",
+       "text": "やわらかい！ これはラム…。",
+       "face": "happy"
+      },
+      {
+       "who": "matchan",
+       "text": "お、止まった。"
+      },
+      {
+       "who": "kawauso",
+       "text": "…かどうかは、表示を見てから言う。"
+      },
+      {
+       "who": "matchan",
+       "text": "成長してる！",
+       "face": "joy"
+      }
+     ],
+     "to": "leather-material"
+    }
+   ]
+  ]
+ }
+}
