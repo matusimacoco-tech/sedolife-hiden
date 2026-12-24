@@ -177,14 +177,14 @@
       (sec ? '<a class="day-link" href="#/book/' + esc(sec.id) + '">「' + esc(sec.title) + "」を読む →</a>" : "") +
       '<p class="day-next"><b>あしたの予告</b>' + esc(s[1].teaser) + "</p></section>";
   }
-  // 表紙の呼び名カード（呼び名が無いときは入れる欄、あるときは呼びかけと「変える」）
+  // 呼び名カード（呼び名が無いときは入れる欄、あるときは呼びかけと「変える」）。今日のひとコマは、呼び名が無くても出す
   function nameCard() {
     var n = userName();
     if (n && !nameEditing) {
       return '<div class="name-card has-name"><p>' + esc(n) + 'さん、おかえり！</p>' + dayNote() +
         '<button type="button" class="name-edit" id="name-edit">呼び名を変える</button></div>';
     }
-    return '<form class="name-card" id="name-form" autocomplete="off">' +
+    return '<div class="name-card has-name">' + dayNote() + '</div><form class="name-card" id="name-form" autocomplete="off">' +
       '<label for="name-input">あなたの呼び名を教えてね（任意）</label>' +
       '<p class="small muted">まっちゃんとかわのすけが、名前で呼んでくれます。</p>' +
       '<div class="name-row"><input id="name-input" type="text" maxlength="12" placeholder="例：たろう" value="' + esc(n) + '">' +
@@ -291,28 +291,48 @@
   function finished(lesson, found) {
     return lesson.ids.every(id => found[id]);
   }
-  function lessonCards(found) {
-    return '<h2>特別授業</h2><p class="small">1年生から参加できます。日を分けても、各問題に一度ずつ正解すれば修了です。</p>' +
-      DB.meta.specialLessons.map(l => {
-        const todo = l.ids.filter(id => !found[id]), done = !todo.length;
-        const target = done ? l.ids : todo;
-        return `<article class="card lesson-card"><small>${esc(genre(l.genre).label)} ・ ${l.ids.length-todo.length}／${l.ids.length}問 正解</small>
-          <h3>${esc(l.title)}</h3>
-          <p class="school-badge ${done ? "earned" : ""}">${done ? "🏅 修了バッジ獲得" : "修了でもらえるバッジ"}「${esc(l.badge)}」</p>
-          <a class="btn ${done ? "ghost" : "primary"}" href="#/quiz/play?ids=${target.join(",")}&amp;label=${encodeURIComponent(l.title)}">${done ? "もう一度解く" : todo.length === l.ids.length ? "特別授業に挑戦" : "残り"+todo.length+"問に挑戦"}</a></article>`;
-      }).join("");
+  // 追加の確認問題（meta.json の specialLessons）。そのジャンルの教材ページに出す
+  function lessonCards(genres) {
+    const found = collection();
+    return DB.meta.specialLessons.filter(l => genres.includes(l.genre)).map(l => {
+      const todo = l.ids.filter(id => !found[id]), done = !todo.length;
+      const target = done ? l.ids : todo;
+      return `<article class="card lesson-card"><small>確認問題 ・ ${l.ids.length-todo.length}／${l.ids.length}問 正解</small>
+        <h3>${esc(l.title)}</h3>
+        <p class="school-badge ${done ? "earned" : ""}">${done ? "🏅 バッジ獲得" : "全問正解でもらえるバッジ"}「${esc(l.badge)}」</p>
+        <a class="btn ghost" href="#/quiz/play?ids=${target.join(",")}&amp;label=${encodeURIComponent(l.title)}">${done ? "もう一度解く" : todo.length === l.ids.length ? "この確認問題を解く（"+l.ids.length+"問）" : "残り"+todo.length+"問を解く"}</a></article>`;
+    }).join("");
   }
   function viewReport() {
-    const found = collection();
-    return '<h1>通知表</h1><p>ジャンルごとに1年生からスタート。通常授業で初めて正解した問題が増えると進級し、全問で6年生です。復習で間違えても学年は下がりません。</p>' +
+    const found = collection(), read = readMap(), latest = solvedMap();
+    const nRead = DB.order.filter(id => read[id]).length, nFound = DB.questions.filter(q => found[q.id]).length;
+    const wrong = DB.questions.filter(q => latest[q.id] === false).map(q => q.id);
+    const run = dailyRun();
+    return '<h1>学習の記録</h1><p>どこまで読んだか、確認問題をどれだけ解けたかが分かります。</p>' +
+      '<section class="card progress-card"><p>読んだ項目 <b>' + nRead + '</b> / ' + DB.order.length + '</p>' + progressBar(nRead, DB.order.length) +
+      '<p>正解した確認問題 <b>' + nFound + '</b> / ' + DB.questions.length + '</p>' + progressBar(nFound, DB.questions.length) + '</section>' +
+      '<h2>復習する</h2>' +
+      (wrong.length ? `<a class="btn accent" href="#/quiz/play?ids=${wrong.join(",")}&amp;label=${encodeURIComponent("まちがえた問題の復習")}">まちがえた問題を解き直す<small>${wrong.length}問</small></a>` : "") +
+      `<a class="btn ${wrong.length ? "ghost" : "accent"}" href="#/quiz/play?daily=1">今日の3問を解く<small>${run.done ? "今日は終わりました。結果を見る" : "毎日変わる確認問題 ・ 約3分"}</small></a>` +
+      '<a class="btn ghost" href="#/quiz">ジャンルを選んで解く</a>' +
+      '<h2>これまでの記録</h2>' +
+      `<a class="school-row" href="#/treasure">覚えたコツ一覧 <span>${nFound}／${DB.questions.length} →</span></a>` +
+      '<p class="row-note">正解した問題のコツを、まとめて読み返せます。</p>' +
+      '<a class="school-row" href="#/skills">ジャンル別の正答率 <span>見る →</span></a>' +
+      '<p class="row-note">得意なジャンルと、苦手なジャンルが分かります。</p>' +
+      '<h2>ジャンル別の進み具合</h2><p class="small">確認問題に正解すると、1年生から6年生まで上がります。まちがえても下がりません。</p>' +
       '<div class="school-grid">' + DB.meta.genres.map(g => {
         const {year, won, total, left} = schoolYear(g, found);
         const todo = g.regular.filter(id => !found[id]);
-        return `<a class="school-subject" href="#/quiz/play?ids=${(todo.length ? todo : g.regular).join(",")}&amp;label=${encodeURIComponent(g.label+"の通常授業")}">
+        return `<a class="school-subject" href="#/quiz/play?ids=${(todo.length ? todo : g.regular).join(",")}&amp;label=${encodeURIComponent(g.label+"の確認問題")}">
           <strong>${esc(g.label)} <b>${year}年生</b></strong>
-          <small>通常授業　${won}／${total}問 正解</small>${progressBar(won, total)}
+          <small>${won}／${total}問 正解</small>${progressBar(won, total)}
           <span>${year === 6 ? "全問クリア！ 復習する" : "あと"+left+"問で"+(year+1)+"年生"} →</span></a>`;
-      }).join("") + '</div>' + lessonCards(found) + '<a class="btn ghost" href="#/skills">目利き力診断へ</a>';
+      }).join("") + '</div>' + badgeList(found);
+  }
+  function badgeList(found) {
+    const won = DB.meta.specialLessons.filter(l => finished(l, found));
+    return won.length ? '<h2>もらったバッジ</h2>' + won.map(l => `<p class="school-badge earned">🏅 ${esc(l.badge)}</p>`).join("") : "";
   }
   function todayKey() {
     return new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
@@ -341,27 +361,13 @@
   function saveDaily() {
     if (session.day === todayKey()) store("hiden-daily", session);
   }
-  function huntPanel(result) {
-    const found = collection(), n = DB.questions.filter(q => found[q.id]).length;
-    const run = dailyRun(), lessons = DB.meta.specialLessons;
-    const earned = lessons.filter(l => finished(l, found)).length;
-    const grades = DB.meta.genres.map(g => ({g, ...schoolYear(g, found)}));
-    const last = result && session && DB.qById[session.ids[session.ids.length-1]];
-    const focus = grades.find(r => last && r.g.id === last.genre) ||
-      grades.slice().sort((a,b) => b.year-a.year || b.won-a.won)[0];
-    const message = !grades.some(r => r.won) ? "好きな授業から始めよう。僕も今日から1年生！" :
-      focus.year < 6 ? esc(focus.g.label)+"は通常授業であと"+focus.left+"問正解すると"+(focus.year+1)+"年生。一緒に進級しよう！" :
-      esc(focus.g.label)+"の通常授業をクリア！ 特別授業も一緒にのぞいてみよう。";
-    const action = run.done ? "今日の結果を見る" : run.i || Object.keys(run.answers).length ? "続きから挑戦" : "今日のお宝に挑戦";
-    return `<section class="hunt">
-      <div class="hunt-rank"><strong>${esc(focus.g.label)+"　"+focus.year+"年生"}</strong><b>お宝 ${n}枚</b></div>
-      <div class="hunt-buddy">${pose("kawauso", focus.year === 6 ? "joy" : ["run","research","shopping","fire","good"][focus.year-1])}<div><b>カワウソのかわのすけ</b><br>${message}</div></div>
-      <a class="school-row" href="#/report">通知表を見る <span>${grades.filter(r=>r.year===6).length}ジャンルで6年生 →</span></a>
-      <a class="school-row special" href="#/quiz">特別授業 <span>修了バッジ ${earned}／${lessons.length} →</span></a>
-      ${result ? "" : `<a class="btn primary big" href="#/quiz/play?daily=1">${action}<small>${run.done ? "本日クリア！ 明日また新しい3問" : "全3問 ・ 約3分"}</small></a>`}
-      <div class="hunt-links"><a href="#/treasure">お宝図鑑　${n}/${DB.questions.length}</a><a href="#/skills">目利き力診断 →</a></div>
-      <small>初めて正解した問題ごとに、お宝が1枚増えます。</small>
-    </section>`;
+  // 結果の画面に出す、そのジャンルの進み具合
+  function resultPanel() {
+    const last = DB.qById[session.ids[session.ids.length-1]];
+    const g = genre(last.genre), {year, left} = schoolYear(g, collection());
+    return `<section class="hunt"><div class="hunt-rank"><strong>${esc(g.label)}　${year}年生</strong>
+      <span>${year < 6 ? "あと"+left+"問正解で"+(year+1)+"年生" : "全問クリア！"}</span></div>
+      <a class="school-row" href="#/report">学習の記録を見る <span>→</span></a></section>`;
   }
   function viewHunt(skills) {
     const latest = solvedMap(), found = collection();
@@ -371,84 +377,73 @@
         wrong: qs.filter(q => latest[q.id] === false)};
     }).filter(row => row.qs.length);
     const focus = groups.slice().sort((a,b) => b.wrong.length - a.wrong.length)[0];
-    let html = skills ? "<h1>目利き力診断</h1><p>解いた問題ごとに、最後の答えで正答率を計算します。</p>" :
-      "<h1>お宝図鑑</h1><p>初めて正解すると、まっちゃんのコツが1枚ずつ集まります。あとで間違えてもカードは残ります。</p>";
+    const back = '<p class="crumbs"><a href="#/report">学習の記録</a> ›</p>';
+    let html = skills ? back + "<h1>ジャンル別の正答率</h1><p>解いた確認問題ごとに、最後の答えで計算します。</p>" :
+      back + "<h1>覚えたコツ一覧</h1><p>確認問題に正解すると、まっちゃんのコツがここに増えます。あとでまちがえても消えません。</p>";
     if (skills && focus.wrong.length) html += '<a class="btn primary" href="#/quiz/play?ids=' + focus.wrong.map(q => q.id).join(",") + '">次のおすすめ　' + esc(focus.g.label) + 'を復習（' + focus.wrong.length + '問）</a>';
     return html + groups.map(({g,qs,won,tried,wrong}) => {
       const count = skills ? tried.length-wrong.length : won.length;
       const total = skills ? tried.length : qs.length;
-      const status = skills ? total ? Math.round(count*100/total)+"%（"+count+"/"+total+"問）" : "未挑戦" : count+"/"+total+"枚";
+      const status = skills ? total ? Math.round(count*100/total)+"%（"+count+"/"+total+"問）" : "未挑戦" : count+"/"+total;
       return `<details class="card hunt-group"><summary>${esc(g.label)}　${status}</summary>
         ${progressBar(count,total)}
         ${skills ? "<p>"+g.label+"の全"+qs.length+"問中、未挑戦は"+(qs.length-total)+"問です。</p>" :
           won.map(q => `<article><b>◆ ${esc(DB.sections[q.sectionIds[0]].title)}</b>
             ${q.image ? figure(q.image) : ""}<p>${inline(q.short || q.explanation)}</p>
-            <a href="#/book/${esc(q.sectionIds[0])}">秘伝の書で読む</a>　<a href="#/quiz/play?ids=${q.id}">解き直す</a></article>`).join("")}
-        <a class="btn accent" href="#/quiz/play?genre=${g.id}">${esc(g.label)}に挑戦</a></details>`;
-    }).join("") + '<a class="btn ghost" href="#/">ホームへ戻る</a>';
+            <a href="#/book/${esc(q.sectionIds[0])}">教材で読む</a>　<a href="#/quiz/play?ids=${q.id}">解き直す</a></article>`).join("")}
+        <a class="btn accent" href="#/quiz/play?genre=${g.id}">${esc(g.label)}の確認問題を解く</a></details>`;
+    }).join("") + '<a class="btn ghost" href="#/report">学習の記録へ戻る</a>';
   }
 
+  // 「続きから読む」の行き先。途中でやめた項目はその項目、最後まで読んだらその次のまだ読んでいない項目
+  // 使い方の説明と付録は、続きとしては案内しない（目次からは読める）
+  function resumeTarget(ids) {
+    const read = readMap(), last = store("hiden-last-read"), skip = ["kiso-howto"];
+    const list = (ids || DB.order).filter(id => !skip.includes(id) && DB.sections[id].part.id !== "furoku");
+    if (last && !last.done && list.includes(last.id)) return last.id;
+    let from = last ? list.indexOf(last.id) : -1;
+    if (from < 0) list.forEach((id, i) => { if (read[id]) from = i; });
+    return list.slice(from + 1).concat(list.slice(0, from + 1)).find(id => !read[id]) || null;
+  }
+  function partIds(p) {
+    return p.chapters.flatMap(ch => ch.sections.map(s => s.id));
+  }
+  // thumb は練習用画像のID、または「キャラクター:ポーズ」
+  function thumb(p) {
+    const [who, name] = String(p.part.thumb || "").split(":");
+    if (name) return pose(who, name) || icon(p.part.icon || p.part.id);
+    const im = DB.images[p.part.thumb];
+    return im && im.status === "ready" ? `<img src="${esc(im.file)}" alt="" width="800" height="600">` : icon(p.part.icon || p.part.id);
+  }
+  // トップは「何のサイトか → ボタン1つ → 教材カード」。初めての人には会話や記録を出さない（2026-12-24 まっちゃんの決定）
   function viewHome() {
-    var m = DB.meta, read = readMap(), solved = solvedMap();
-    var nRead = DB.order.filter(function (id) { return read[id]; }).length;
-    var nSolved = DB.questions.filter(function (q) { return solved[q.id] === true; }).length;
-    var started = nRead > 0 || Object.keys(solved).length > 0;
-    var html =
-      '<section class="hero">' +
-        "<h1>" + esc(m.siteTitle || m.bookTitle) + "</h1>" +
-        (m.siteLead ? '<p class="site-lead">' + esc(m.siteLead) + "</p>" : "") +
-        '<p class="site-contents">中身：<b>' + esc(m.bookTitle) + "</b>（読む）・<b>" + esc(m.quizTitle) + "</b>（解く）" +
-          (DB.work ? "・<b>" + esc(DB.work.title) + "</b>（書く）" : "") + "</p>" +
-        nameCard() +
-        '<p class="hero-lead">まっちゃんとかわのすけと楽しむ、<br>放課後のお宝探し。</p>' +
-        huntPanel() +
-        '<p class="hero-sub">お店で「どこを見て、何を調べて、どう決めるか」。<br>二人と一緒に、仕入れのコツをひとつずつ覚えていこう。</p>' +
-        '<div class="hero-poses">' + pose("matchan", "good") + pose("kawauso", "joy") + "</div>" +
-        '<div class="profiles">' + profile("matchan") + profile("kawauso") + "</div>" +
-        talk([
-          { who: "kawauso", face: "think", text: "{name}、いらっしゃい！ お店の商品、どれを見ればいいのか分からなくて…って思ってない？" },
-          { who: "matchan", text: "最初は「見る順番」を覚えるだけで大丈夫。==見つける → 調べる → 判断する==の3ステップで、いっしょに進めよう。" }
-        ]) +
-      "</section>";
-
-    html += '<section class="first-steps"><h2>まずはここから</h2><ol class="step-cards">' +
-      stepCard(1, "kiso-howto", "この本の使い方（1分）", "読む → 解く → 戻る の進め方") +
-      stepCard(2, "kiso-3steps", "見つける・調べる・判断する", "お店で迷わないための3ステップ") +
-      stepCard(3, "bag-material", "バッグ：本革か合皮かを見る", "最初の1項目を読んで、ドリルにチャレンジ！") +
-      "</ol></section>";
-
-    if (started) {
-      html += '<section class="card progress-card"><h2>' + (userName() ? esc(userName()) + "さんの" : "あなたの") + "進み具合</h2>" +
-        '<p>読んだ項目 <b>' + nRead + "</b> / " + DB.order.length + "</p>" + progressBar(nRead, DB.order.length) +
-        '<p>ドリルで正解した問題 <b>' + nSolved + "</b> / " + DB.questions.length + "</p>" + progressBar(nSolved, DB.questions.length) +
-        "</section>";
-    }
-
+    const m = DB.meta, read = readMap(), nRead = DB.order.filter(id => read[id]).length;
+    const returning = nRead > 0, next = returning ? resumeTarget() : m.firstSection;
+    const start = !returning
+      ? `<a class="btn primary big" href="#/book/${esc(next)}">仕入れの基本3ステップを読む →<small>見つける・調べる・判断する</small></a>`
+      : next
+        ? `<a class="btn primary big" href="#/book/${esc(next)}">続きから読む →<small>${esc(DB.sections[next].title)}</small></a>`
+        : '<a class="btn primary big" href="#/report">全部読みました！ 復習する →</a>';
+    const found = collection(), nFound = DB.questions.filter(q => found[q.id]).length;
+    let html = '<section class="hero"><h1>' + m.heroTitle.map(esc).join("<br>") + '</h1><p class="hero-text">' + esc(m.heroLead) + "</p>" +
+      '<div class="hero-poses">' + pose("matchan", "good") + pose("kawauso", "joy") + "</div>" + start + "</section>";
+    html += '<section><h2 class="h-sub">' + esc(m.bookTitle) + '<small>学びたい教材を選んで読む</small></h2><div class="course-grid">' +
+      DB.parts.filter(p => p.part.id !== "furoku").map(p => {
+        const ids = partIds(p), r = ids.filter(id => read[id]).length;
+        return `<a class="course-card" href="#/course/${esc(p.part.id)}"><span class="course-img">${thumb(p)}</span>
+          <b>${esc(p.part.courseTitle)}</b><small>${r ? r + "/" + ids.length + " 読んだ" : "全" + ids.length + "項目"}</small></a>`;
+      }).join("") + '</div><p class="ai-note">写真はAI生成の練習用画像です。</p></section>';
+    if (returning) html += "<section>" + nameCard() + "</section>";
     if (DB.work) {
-      var wDone = workDoneCount();
-      html += '<section><h2>自分の未来を書いてみる</h2><a class="work-card" href="#/work">' +
-        '<span class="work-catch">' + esc(DB.work.catch) + "</span><b>" + esc(DB.work.title) + "</b>" +
+      const wDone = workDoneCount();
+      html += '<section><h2>目標と計画を書く</h2><a class="work-card" href="#/work"><b>' + esc(DB.work.title) + "</b>" +
         "<small>" + esc(DB.work.tagline) + "　全" + DB.work.works.length + "ワーク・書き込み式</small>" +
         (wDone ? '<span class="tile-meter">' + wDone + "/" + DB.work.works.length + " 書いた</span>" : "") + "</a></section>";
     }
-
-    html += '<section><h2>ジャンルから選ぶ</h2><div class="genre-tiles">' +
-      DB.parts.filter(function (p) { return p.part.id !== "furoku"; }).map(function (p) {
-        var first = p.chapters[0].sections[0];
-        var ids = []; p.chapters.forEach(function (ch) { ch.sections.forEach(function (s) { ids.push(s.id); }); });
-        var r = ids.filter(function (id) { return read[id]; }).length;
-        return '<a class="tile g-' + esc(p.part.id) + '" href="#/book/' + esc(first.id) + '">' + icon(p.part.icon || p.part.id) +
-          "<b>" + esc(p.part.title) + "</b><small>" + esc(p.part.catch || "") + "</small>" +
-          (r ? '<span class="tile-meter">' + r + "/" + ids.length + " 読んだ</span>" : "") + "</a>";
-      }).join("") + "</div></section>";
-
-    html += '<div class="entry">' +
-      '<a class="btn primary big" href="#/book">目次を見る<small>' + DB.order.length + "項目</small></a>" +
-      '<a class="btn accent big" href="#/quiz">ドリルにチャレンジ！<small>' + DB.questions.length + "問</small></a>" +
-      "</div>" +
-      '<section><h2>公式LINE</h2>' + lineBox(true) + "</section>" +
+    html += '<section><h2>学習の記録</h2><a class="school-row" href="#/report">どこまで進んだか見る <span>読んだ ' + nRead + "/" + DB.order.length +
+      "　正解 " + nFound + "/" + DB.questions.length + " →</span></a></section>";
+    return html + "<section><h2>まっちゃんに相談する</h2>" + lineBox(true) + "</section>" +
       '<p class="small muted center">最終更新：' + esc(m.updated) + "（v" + esc(m.version) + '）　<a href="#/updates">更新履歴</a></p>';
-    return html;
   }
   // 公式LINEの入り口。スマホでは自分の画面のQRを読み取れないので、開くボタンも必ず並べる
   // withConsult：個別相談の入口も出す（ワークブックの最終ページは本文に案内があるので出さない）
@@ -468,45 +463,34 @@
     return '<div class="pw-line"><img src="' + esc(L.qr) + '" width="540" height="540" alt="公式LINEのQRコード">' +
       "<p>スマホのカメラで読み取ると、公式LINEが開きます。<br>" + esc(L.url) + "</p></div>";
   }
-  // 表紙の二人の紹介（初めて紹介する場所なので、かわのすけは「カワウソのかわのすけ」と書く）
-  function profile(who) {
-    var c = DB.chara[who];
-    if (!c) return "";
-    return '<div class="profile ' + esc(who) + '">' + avatar(who) +
-      "<p><b>" + esc(c.fullName || c.name) + "</b>" + esc(c.profile || "") + "</p></div>";
-  }
-  function stepCard(n, id, title, sub) {
-    var done = readMap()[id];
-    return '<li><a class="step-card' + (done ? " done" : "") + '" href="#/book/' + esc(id) + '"><span class="num">' + n + "</span>" +
-      "<span><b>" + esc(title) + "</b><small>" + esc(sub) + "</small></span>" +
-      (done ? '<span class="done-mark">読んだ</span>' : '<span class="go">›</span>') + "</a></li>";
-  }
-
   // ---------- 画面：目次 ----------
+  function chapterList(ch) {
+    const read = readMap();
+    return ch.sections.map(s => '<li><a href="#/book/' + esc(s.id) + '"><span>' + esc(s.title) + "<small>" + esc(s.hook || s.summary) + "</small></span>" +
+      (read[s.id] ? '<span class="toc-badges"><span class="badge read">読んだ</span></span>' : "") + "</a></li>").join("");
+  }
   function viewToc() {
-    var read = readMap();
-    var html = "<h1>秘伝の書　目次</h1>" +
-      '<p class="muted small">気になる項目から読んでOK。読んだ項目には「読んだ」が付きます。</p>';
-    DB.parts.forEach(function (p) {
-      html += '<section class="toc-part g-' + esc(p.part.id) + '"><div class="toc-head">' + icon(p.part.icon || p.part.id) +
-        "<div><h2>" + esc(p.part.title) + "</h2><p>" + esc(p.part.lead) + "</p></div></div>";
-      p.chapters.forEach(function (ch) {
-        var hasQ = DB.questions.some(function (q) { return q.genre === ch.genre; });
-        html += '<div class="toc-chapter"><h3>' + esc(ch.title) +
-          (hasQ && ch.genre && ch.genre !== "kiso" ? ' <a class="chip" href="#/quiz/play?genre=' + esc(ch.genre) + '">ドリルにチャレンジ！</a>' : "") +
-          "</h3><ol>";
-        ch.sections.forEach(function (s) {
-          var n = questionsFor(s.id).length;
-          html += '<li><a href="#/book/' + esc(s.id) + '">' +
-            "<span>" + esc(s.title) + "<small>" + esc(s.hook || s.summary) + "</small></span>" +
-            '<span class="toc-badges">' + (read[s.id] ? '<span class="badge read">読んだ</span>' : "") +
-            (n ? '<span class="badge q">ドリル' + n + "問</span>" : "") + "</span></a></li>";
-        });
-        html += "</ol></div>";
-      });
-      html += "</section>";
-    });
-    return html;
+    return "<h1>教材</h1>" +
+      '<p class="muted small">気になる項目から読んでOK。読んだ項目には「読んだ」が付きます。</p>' +
+      DB.parts.map(p => '<section class="toc-part g-' + esc(p.part.id) + '"><div class="toc-head">' + icon(p.part.icon || p.part.id) +
+        "<div><h2>" + esc(p.part.courseTitle || p.part.title) + "</h2><p>" + esc(p.part.lead) + "</p></div></div>" +
+        p.chapters.map(ch => '<div class="toc-chapter"><h3>' + esc(ch.title) + "</h3><ol>" + chapterList(ch) + "</ol></div>").join("") + "</section>").join("");
+  }
+  // 教材カードを押した先。何をどの順番で学ぶかを見せて、最初の1本へ進める
+  function viewCourse(id) {
+    const p = DB.parts.find(x => x.part.id === id);
+    if (!p) return viewNotFound();
+    const ids = partIds(p), read = readMap(), r = ids.filter(x => read[x]).length;
+    const next = r ? resumeTarget(ids) : id === "kiso" ? DB.meta.firstSection : ids[0];
+    const genres = [...new Set(p.chapters.map(ch => ch.genre).concat(id))];
+    return '<p class="crumbs"><a href="#/book">教材</a> ›</p><header class="course-head g-' + esc(id) + '"><span class="course-img">' + thumb(p) + "</span>" +
+      "<h1>" + esc(p.part.courseTitle || p.part.title) + "</h1><p>" + esc(p.part.lead) + "</p>" +
+      (next ? `<a class="btn primary big" href="#/book/${esc(next)}">${r ? "続きから読む" : "最初から読む"} →<small>${esc(DB.sections[next].title)}</small></a>`
+        : '<p class="school-badge earned">全部読みました！</p>') + "</header>" +
+      '<h2>学ぶ流れ<small class="muted small">　全' + ids.length + "項目" + (r ? "・" + r + "項目 読んだ" : "") + "</small></h2>" +
+      '<div class="g-' + esc(id) + '">' + p.chapters.map(ch => '<div class="toc-chapter">' + (p.chapters.length > 1 ? "<h3>" + esc(ch.title) + "</h3>" : "") +
+        '<ol class="flow">' + chapterList(ch) + "</ol></div>").join("") + "</div>" + lessonCards(genres) +
+      '<p class="ai-note">写真はAI生成の練習用画像です。</p><a class="btn ghost" href="#/">ほかの教材を選ぶ</a>';
   }
 
   // ---------- 画面：教科書の項目 ----------
@@ -604,20 +588,19 @@
     if (!s) return viewNotFound();
     var read = readMap();
     if (!read[id]) { read[id] = new Date().toISOString().slice(0, 10); store("hiden-read", read); }
+    var last = store("hiden-last-read");
+    if (!last || last.id !== id) store("hiden-last-read", { id: id, done: false });
     var idx = DB.order.indexOf(id);
     var prev = DB.sections[DB.order[idx - 1]];
-    var next = DB.sections[DB.order[idx + 1]];
     var qs = questionsFor(id);
-    var html = '<p class="crumbs"><a href="#/book">目次</a> › ' + esc(s.part.title) + " › " + esc(s.chapter.title) + "</p>" +
+    var html = '<p class="crumbs"><a href="#/book">教材</a> › <a href="#/course/' + esc(s.part.id) + '">' + esc(s.part.courseTitle || s.part.title) + "</a> › " + esc(s.chapter.title) + "</p>" +
       '<header class="sec-head g-' + esc(s.part.id) + '">' + icon(s.part.icon || s.part.id) +
       "<div><h1>" + esc(s.title) + "</h1>" + (s.hook ? '<p class="hook">' + inline(s.hook) + "</p>" : "") + "</div></header>" +
       (s.summary ? '<p class="goal"><b>今日はこれができたらOK！</b>' + inline(s.summary) + "</p>" : "") +
       '<div class="note-page">' + s.blocks.map(renderBlock).join("") + "</div>";
-    if (qs.length) {
-      html += '<div class="to-quiz"><p class="to-quiz-title">コツ、つかめた？</p>' +
-        talk([{ who: "kawauso", text: "{name}、読んだら、ドリルで腕試ししてみよう！" }]) +
-        '<a class="btn accent big" href="#/quiz/play?section=' + esc(id) + '">ドリルにチャレンジ！<small>この項目から' + qs.length + "問</small></a></div>";
-    }
+    html += '<div class="read-end" id="read-end"><p class="to-quiz-title">ここまで読めたらOK！</p>' +
+      (qs.length ? '<a class="btn ghost" href="#/quiz/play?section=' + esc(id) + '">確認問題を解く<small>この項目から' + qs.length + "問</small></a>" : "") +
+      nextButton(id) + "</div>";
     if (s.sources && s.sources.length) {
       html += '<details class="sources"><summary>この項目の情報源（' + s.sources.length + "件）</summary><ul>" + s.sources.map(function (sid) {
         var src = DB.sources[sid];
@@ -631,22 +614,36 @@
     html += '<p class="updated">更新日：' + esc(s.updated) + "　ID：" + esc(s.id) + "</p>";
     html += '<nav class="pager">' +
       (prev ? '<a class="btn ghost" href="#/book/' + esc(prev.id) + '"><small>前へ</small>' + esc(prev.title) + "</a>" : "<span></span>") +
-      (next ? '<a class="btn ghost" href="#/book/' + esc(next.id) + '"><small>次へ</small>' + esc(next.title) + "</a>" : "<span></span>") +
-      "</nav>" +
-      '<a class="btn ghost" href="#/book">目次に戻る</a>';
+      '<a class="btn ghost" href="#/course/' + esc(s.part.id) + '"><small>一覧へ</small>' + esc(s.part.courseTitle || s.part.title) + "</a></nav>";
     if (session && !session.done) {
-      html += '<a class="btn primary resume" href="#/quiz/play">ドリルに戻る（' + (session.i + 1) + "/" + session.ids.length + "問目）</a>";
+      html += '<a class="btn primary resume" href="#/quiz/play">確認問題に戻る（' + (session.i + 1) + "/" + session.ids.length + "問目）</a>";
     }
     return html;
   }
 
-  // ---------- 画面：問題集トップ ----------
+  function nextButton(id) {
+    var next = DB.sections[DB.order[DB.order.indexOf(id) + 1]];
+    return next ? '<a class="btn primary big" href="#/book/' + esc(next.id) + '">次の項目へ進む →<small>' + esc(next.title) + "</small></a>"
+      : '<a class="btn primary big" href="#/">教材の一覧へ</a>';
+  }
+  // 本文の最後が画面に入ったら「最後まで読んだ」にする（続きから読むの行き先に使う）
+  function bindReading() {
+    var end = document.getElementById("read-end"), last = store("hiden-last-read");
+    if (!end || !last || last.done) return;
+    var seen = new IntersectionObserver(function (es) {
+      if (!es.some(function (e) { return e.isIntersecting; })) return;
+      seen.disconnect();
+      var now = store("hiden-last-read");
+      if (now && now.id === last.id) store("hiden-last-read", { id: last.id, done: true });
+    });
+    seen.observe(end);
+  }
+
+  // ---------- 画面：確認問題の一覧 ----------
   function viewQuizHome() {
     var last = store("hiden-last") || {};
-    var html = "<h1>" + esc(DB.meta.quizTitle) + "</h1>" +
-      '<a class="school-row" href="#/report">通知表を見る →</a>' + lessonCards(collection()) + '<h2>通常授業</h2>' +
-      '<div class="drill-intro"><p>読むだけで終わらず、ちょっと腕試し！<br>かわのすけと一緒に「自分ならどうする？」を考えてみよう。<br>迷ったら秘伝の書を見返してOK。答え合わせで、仕入れのコツをつかもう。</p></div>' +
-      talk([{ who: "kawauso", text: "{name}、ジャンルを選んでね。答えると、まっちゃんが理由を教えてくれるよ。" }]) +
+    var html = '<p class="crumbs"><a href="#/report">学習の記録</a> ›</p><h1>' + esc(DB.meta.quizTitle) + "</h1>" +
+      "<p>読んだ内容を覚えているか、四択と穴埋めで確かめます。ジャンルを選んでください。</p>" +
       '<label class="option"><input type="checkbox" id="opt-shuffle"' + (store("hiden-shuffle") ? " checked" : "") + "> 問題の順番をシャッフルする</label>" +
       '<div class="genre-grid">';
     DB.meta.genres.forEach(function (g) {
@@ -656,9 +653,9 @@
         "<b>" + esc(g.label) + "</b><small>" + n + "問" + (l ? "・前回 " + l.score + "/" + l.total : "") + "</small></a>";
     });
     html += "</div>" +
-      '<a class="btn primary" href="#/quiz/play?genre=all">全ジャンルからチャレンジ！（' + DB.questions.length + "問）</a>";
+      '<a class="btn primary" href="#/quiz/play?genre=all">全ジャンルから解く（' + DB.questions.length + "問）</a>";
     if (session && !session.done) {
-      html += '<a class="btn accent" href="#/quiz/play">とちゅうのドリルに戻る（' + (session.i + 1) + "/" + session.ids.length + "問目）</a>";
+      html += '<a class="btn accent" href="#/quiz/play">とちゅうの問題に戻る（' + (session.i + 1) + "/" + session.ids.length + "問目）</a>";
     }
     html += '<div class="card small"><b>採点について</b><br>四択は、正解が1つだけになる条件で作っています。穴埋めは、全角・半角、カンマ（1,750 / 1750）、「円」などの単位、ひらがな・カタカナの違いを同じ答えとして採点します。</div>';
     return html;
@@ -666,7 +663,7 @@
 
   function startSession(params) {
     if (params.daily) {
-      session = Object.assign(dailyRun(), {label: "今日のお宝", params: params});
+      session = Object.assign(dailyRun(), {label: "今日の3問", params: params});
       return;
     }
     var ids, label, key;
@@ -689,7 +686,7 @@
   // ---------- 画面：解答 ----------
   function viewPlay() {
     if (!session) return viewQuizHome();
-    if (!session.ids.length) return '<p>この条件の問題はまだありません。</p><a class="btn" href="#/quiz">ドリルの一覧へ</a>';
+    if (!session.ids.length) return '<p>この条件の問題はまだありません。</p><a class="btn" href="#/quiz">確認問題の一覧へ</a>';
     if (session.i >= session.ids.length) return viewResult();
     var q = DB.qById[session.ids[session.i]];
     var a = session.answers[q.id];
@@ -746,7 +743,7 @@
         html += '<p class="small muted">正解として扱う表記：' + q.accept.map(esc).join("／") + "</p>";
       }
       html += "</details>";
-      html += '<p class="small muted">秘伝の書で確かめる</p><div class="backlinks">' + q.sectionIds.map(function (sid) {
+      html += '<p class="small muted">教材で確かめる</p><div class="backlinks">' + q.sectionIds.map(function (sid) {
         var s = DB.sections[sid];
         return s ? '<a class="btn ghost" href="#/book/' + esc(sid) + '">' + esc(s.title) + "</a>" : "";
       }).join("") + "</div>";
@@ -766,10 +763,10 @@
       const g = genre(q.genre), before = schoolYear(g, found).year;
       found[q.id] = true;
       const after = schoolYear(g, found).year;
-      payload.reward = "お宝図鑑に1枚追加！";
+      payload.reward = "覚えたコツが1つ増えました！";
       if (after > before) payload.reward += "　"+g.label+"で"+after+"年生に進級！";
       for (const l of DB.meta.specialLessons) {
-        if (l.ids.includes(q.id) && finished(l, found)) payload.reward += "　🏅 修了バッジ「"+l.badge+"」獲得！";
+        if (l.ids.includes(q.id) && finished(l, found)) payload.reward += "　🏅 バッジ「"+l.badge+"」獲得！";
       }
     }
     store("hiden-found", found);
@@ -830,7 +827,7 @@
     var html = "<h1>結果</h1>" +
       '<div class="card result-score">' + (sc === total ? pose("kawauso", "joy", "result-pose") : pose("kawauso", "fire", "result-pose")) +
       '<span class="muted">' + esc(session.label) + "</span><b>" + sc + " / " + total + "</b>" +
-      "正解 " + Math.round((sc / total) * 100) + "%" + progressBar(sc, total) + "</div>" + huntPanel(true) + talk(msg) +
+      "正解 " + Math.round((sc / total) * 100) + "%" + progressBar(sc, total) + "</div>" + resultPanel() + talk(msg) +
       '<ul class="result-list">' + session.ids.map(function (id, i) {
         var q = DB.qById[id], a = session.answers[id];
         var s = DB.sections[q.sectionIds[0]];
@@ -843,14 +840,15 @@
       html += '<button class="btn accent big" id="retry-wrong">もう一回チャレンジ！<small>まちがえた問題だけ（' + wrong.length + "問）</small></button>";
     }
     html += '<button class="btn primary" id="retry-all">' + (sc === total ? "もう一度ぜんぶ解く" : "もう一回チャレンジ！") + "<small>ぜんぶ（" + total + "問）</small></button>";
-    html += '<div class="btn-row"><a class="btn ghost" href="#/quiz">ドリルの一覧へ</a><a class="btn ghost" href="#/book">秘伝の書を読む</a></div>';
+    if (session.params && session.params.section) html += nextButton(session.params.section);
+    html += '<div class="btn-row"><a class="btn ghost" href="#/quiz">確認問題の一覧へ</a><a class="btn ghost" href="#/book">秘伝の書を読む</a></div>';
     return html;
   }
   function bindResult() {
     var all = document.getElementById("retry-all");
     var wr = document.getElementById("retry-wrong");
     if (all) all.addEventListener("click", function () {
-      var p = session.day ? {ids: session.ids.join(","), label: "今日のお宝（復習）"} : session.params; startSession(p); render(); window.scrollTo(0, 0);
+      var p = session.day ? {ids: session.ids.join(","), label: "今日の3問（復習）"} : session.params; startSession(p); render(); window.scrollTo(0, 0);
     });
     if (wr) wr.addEventListener("click", function () {
       var ids = session.ids.filter(function (id) { return !(session.answers[id] && session.answers[id].correct); });
@@ -1107,7 +1105,7 @@
     return '<section class="gate card">' +
       '<p class="gate-site">' + esc(DB.meta.siteTitle || DB.meta.bookTitle) + "</p>" +
       "<h1>会員ログイン</h1>" +
-      "<p>パスワードを入れると、秘伝の書・ドリル・ワークが開きます。</p>" +
+      "<p>パスワードを入れると、教材・確認問題・ワークが開きます。</p>" +
       '<form id="gate-form" autocomplete="off">' +
       '<label for="gate-name">あなたの呼び名<small>（任意）</small></label>' +
       '<input id="gate-name" type="text" maxlength="12" placeholder="例：たろう" value="' + esc(userName()) + '">' +
@@ -1165,22 +1163,23 @@
     count("open", true);
     if (p[0] === "book" && p[1]) { html = viewSection(p[1]); nav = "book"; }
     else if (p[0] === "book") { html = viewToc(); nav = "book"; }
+    else if (p[0] === "course") { html = viewCourse(p[1]); nav = "book"; }
     else if (p[0] === "quiz" && p[1] === "play") {
       // パラメータ付きで来たときだけ新しく始める（教科書から戻ったときは続きから）
       if (Object.keys(r.params).length && location.hash !== lastHash) {
         startSession(r.params);
         history.replaceState(null, "", "#/quiz/play");
       }
-      html = viewPlay(); nav = "quiz";
+      html = viewPlay(); nav = "report";
     }
-    else if (p[0] === "quiz") { html = viewQuizHome(); nav = "quiz"; }
+    else if (p[0] === "quiz") { html = viewQuizHome(); nav = "report"; }
     else if (p[0] === "work" && DB.work) {
       html = p[1] === "next" ? viewWorkNext() : p[1] === "summary" ? viewWorkSummary() : p[1] === "print" ? viewWorkPrint(r.params.blank === "1") :
         p[1] ? viewWork(p[1]) : viewWorkHome();
       nav = "work";
     }
-    else if (p[0] === "report") { html = viewReport(); nav = "quiz"; }
-    else if (p[0] === "treasure" || p[0] === "skills") html = viewHunt(p[0] === "skills");
+    else if (p[0] === "report") { html = viewReport(); nav = "report"; }
+    else if (p[0] === "treasure" || p[0] === "skills") { html = viewHunt(p[0] === "skills"); nav = "report"; }
     else if (p[0] === "sources") html = viewSources();
     else if (p[0] === "updates") html = viewUpdates();
     else if (!p.length) html = viewHome();
@@ -1190,7 +1189,7 @@
     document.querySelectorAll("[data-nav]").forEach(function (a) {
       a.classList.toggle("active", a.getAttribute("data-nav") === nav);
     });
-    bindPlay(); bindResult(); bindWork(); bindName();
+    bindPlay(); bindResult(); bindWork(); bindName(); bindReading();
     var sh = document.getElementById("opt-shuffle");
     if (sh) sh.addEventListener("change", function () { store("hiden-shuffle", sh.checked); });
     var title = app.querySelector("h1");
