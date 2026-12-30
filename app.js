@@ -100,7 +100,8 @@
     leather: '<path d="M18 10h20l8 8-2 28H12l-2-28z"/><path d="M18 10l10 14 10-14"/><path d="M28 24l6 22"/><path d="M14 30h8"/>',
     fur: '<path d="M18 14h20l8 8-2 24H12l-2-24z"/><path d="M28 18v28"/><path d="M14 16c2-5 6-5 8-2 1-4 5-4 6-1 1-3 5-3 6 1 2-3 6-3 8 2"/><path d="M12 30c2 1 2 3 0 4M44 30c-2 1-2 3 0 4"/>',
     wallet: '<rect x="8" y="16" width="40" height="28" rx="5"/><path d="M8 24h40"/><path d="M34 30h14v8H34a4 4 0 0 1 0-8z"/><circle cx="35" cy="34" r="1.2"/>',
-    suit: '<path d="M20 8h16l8 8-2 32H14l-2-32z"/><path d="M22 8l6 16 6-16"/><path d="M28 24v24"/><path d="M22 8l-4 12 6 4M34 8l4 12-6 4"/><circle cx="31" cy="32" r="1.4"/><circle cx="31" cy="40" r="1.4"/>'
+    suit: '<path d="M20 8h16l8 8-2 32H14l-2-32z"/><path d="M22 8l6 16 6-16"/><path d="M28 24v24"/><path d="M22 8l-4 12 6 4M34 8l4 12-6 4"/><circle cx="31" cy="32" r="1.4"/><circle cx="31" cy="40" r="1.4"/>',
+    shoes: '<path d="M10 16h14l4 10 12 4c5 2 8 5 8 10H8c0-8 2-14 2-24z"/><path d="M8 40v5h12v-3h28v-2"/><path d="M38 29c-3 3-4 7-4 11"/><path d="M24 22l5-2M26 27l5-3"/>'
   };
   function icon(id, cls) {
     return '<svg class="gicon ' + (cls || "") + '" viewBox="0 0 56 56" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' +
