@@ -206,6 +206,18 @@
       "short": "まっちゃんのムートンコートの動画"
     },
     {
+      "id": "SRC-OWN-018",
+      "kind": "own",
+      "status": "own",
+      "title": "まっちゃんのビジネスシューズの見方（2026-12-28、チャット）",
+      "url": "",
+      "publisher": "せどらいふ｜まっちゃん",
+      "checked": "2026-12-28",
+      "usedFor": "ストレートチップを優先、ウイングチップも売れるがストレートチップほどではない、Uチップ、ダブルモンクはシングルより高い傾向、ローファーはタッセル・ビット・コイン（特に金具付きのビット）、色は黒と濃いブラウン、25cm以上・理想は26cm以上、かかとのすり減りが少ないもの、スレはサフィールなどで補色、Vibramの靴底は高くなる、高い靴は重く軽い靴は安い傾向",
+      "note": "音声入力のチャットで受け取った。「渡せローファー」はタッセルローファーと読み取った。価格・利益・成約例は含まれていない。",
+      "short": "まっちゃんのビジネスシューズの見方"
+    },
+    {
       "id": "SRC-MER-001",
       "kind": "official",
       "status": "verified",
@@ -372,6 +384,90 @@
       "usedFor": "日本の靴サイズは足長（cm）を基準にした表記であること（一般的知識として扱い、断定的な数値は使わない）",
       "note": "本文未確認。JIS原文の確認が必要。",
       "short": "靴のサイズの解説（要約のみ）"
+    },
+    {
+      "id": "SRC-WEB-004",
+      "kind": "brand",
+      "status": "verified",
+      "title": "靴のデザイン（シューズマニュアル）",
+      "url": "https://www.regal.co.jp/shoes-manual/design",
+      "publisher": "リーガルコーポレーション",
+      "checked": "2026-12-28",
+      "usedFor": "ストレートチップ・ウイングチップ・Uチップ・モンクストラップ・ローファー・タッセルの形の説明、穴飾りのないストレートチップほどフォーマル向き",
+      "note": "靴メーカーの解説。",
+      "short": "リーガル「靴のデザイン」"
+    },
+    {
+      "id": "SRC-WEB-005",
+      "kind": "secondary",
+      "status": "verified",
+      "title": "革靴",
+      "url": "https://ja.wikipedia.org/wiki/革靴",
+      "publisher": "Wikipedia（日本語版）",
+      "checked": "2026-12-28",
+      "usedFor": "日本の靴サイズは足の長さ（cm）、足囲はEの数が増えるほど太い、英米式・欧州式の別の数字があること",
+      "note": "二次資料。JIS S 5037 の原文は未確認。",
+      "short": "Wikipedia「革靴」"
+    },
+    {
+      "id": "SRC-WEB-006",
+      "kind": "brand",
+      "status": "verified",
+      "title": "靴底の修理",
+      "url": "https://www.minit.co.jp/service/shoe_repair/shoe-outsole/",
+      "publisher": "ミスターミニット",
+      "checked": "2026-12-28",
+      "usedFor": "紳士靴のかかと修理 両足3,190円から（税込）",
+      "note": "料金は変わることがある。追加修理は別料金。",
+      "short": "ミスターミニット「靴底の修理」"
+    },
+    {
+      "id": "SRC-WEB-007",
+      "kind": "brand",
+      "status": "verified",
+      "title": "リーガルリペア",
+      "url": "https://www.regal.co.jp/repair",
+      "publisher": "リーガルコーポレーション",
+      "checked": "2026-12-28",
+      "usedFor": "紳士靴のヒール替え 両足6,050円から（税込）、オールソール（表底交換）の素材にヴィブラムがあること（＝あとから張り替えられる）",
+      "note": "価格表は2025年3月1日現在の表示。より軽い修理の「化粧替え トップリフト」は3,300円。",
+      "short": "リーガル「リペア」"
+    },
+    {
+      "id": "SRC-WEB-008",
+      "kind": "brand",
+      "status": "verified",
+      "title": "アイコン（カラルマート・ロゴ）",
+      "url": "https://www.vibram.com/jp/ブランド/br_our_icons.html",
+      "publisher": "Vibram（公式・日本語）",
+      "checked": "2026-12-28",
+      "usedFor": "社名は創業者ヴィターレ・ブラマーニの名前から、1937年のゴム底、八角形のロゴは1969年から黄色",
+      "note": "ブランドの読み物。",
+      "short": "Vibram公式「アイコン」"
+    },
+    {
+      "id": "SRC-WEB-009",
+      "kind": "secondary",
+      "status": "verified",
+      "title": "Vibram",
+      "url": "https://en.wikipedia.org/wiki/Vibram",
+      "publisher": "Wikipedia（英語版）",
+      "checked": "2026-12-28",
+      "usedFor": "イタリアの靴底メーカーで、多くの靴メーカーが採用していること、張り替え用の底も作っていること",
+      "note": "二次資料。",
+      "short": "Wikipedia「Vibram」"
+    },
+    {
+      "id": "SRC-WEB-010",
+      "kind": "brand",
+      "status": "verified",
+      "title": "レノベイティングカラー補修チューブ",
+      "url": "https://saphir-jp.com/product/レノベイティングカラー補修クリーム/",
+      "publisher": "サフィール日本公式（株式会社ルボウ）",
+      "checked": "2026-12-28",
+      "usedFor": "スムース革用の着色補修クリームであること、ブラック・ブラウン・ダークブラウンなどの色があること、混ぜて色を調整できること",
+      "note": "商品の説明ページ。価格は本文に載せていない。",
+      "short": "サフィール公式「補修チューブ」"
     }
   ]
 }

@@ -7,8 +7,8 @@
   "firstSection": "kiso-3steps",
   "bookTitle": "仕入れ秘伝の書",
   "quizTitle": "確認問題",
-  "version": "0.8.0",
-  "updated": "2026-12-24",
+  "version": "0.9.0",
+  "updated": "2026-12-29",
   "bookFiles": [
     "book/kiso.json",
     "book/bag.json",
@@ -16,6 +16,7 @@
     "book/outer.json",
     "book/wallet.json",
     "book/suit.json",
+    "book/shoes.json",
     "book/furoku.json"
   ],
   "questionFiles": [
@@ -28,7 +29,8 @@
     "questions/leather.json",
     "questions/fur.json",
     "questions/wallet.json",
-    "questions/suit.json"
+    "questions/suit.json",
+    "questions/shoes.json"
   ],
   "genres": [
     {
@@ -186,9 +188,34 @@
         "Q-SUIT-009",
         "Q-SUIT-010"
       ]
+    },
+    {
+      "id": "shoes",
+      "label": "ビジネスシューズ",
+      "icon": "shoes",
+      "part": "shoes",
+      "regular": [
+        "Q-SHOES-001",
+        "Q-SHOES-002",
+        "Q-SHOES-003",
+        "Q-SHOES-004",
+        "Q-SHOES-005",
+        "Q-SHOES-006",
+        "Q-SHOES-007",
+        "Q-SHOES-008",
+        "Q-SHOES-009",
+        "Q-SHOES-010"
+      ]
     }
   ],
   "changelog": [
+    {
+      "version": "0.9.0",
+      "date": "2026-12-29",
+      "items": [
+        "「ビジネス靴の仕入れ方」を追加。ストレートチップ・ダブルモンク・ビットローファーの見分け方、かかとのすり減り、Vibramの靴底まで、7項目と確認問題10問です。"
+      ]
+    },
     {
       "version": "0.8.0",
       "date": "2026-12-24",
